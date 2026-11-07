@@ -2,7 +2,7 @@
 <html lang="en" xmlns:vdldoc="http://vdldoc.omnifaces.org" xmlns:fo="http://www.w3.org/1999/XSL/Format" xmlns:jakartaee="https://jakarta.ee/xml/ns/jakartaee">
     <head>
         <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
-        <title>o (OmniFaces 5.5.6 VDL Documentation)
+        <title>o (OmniFaces 5.5.7 VDL Documentation)
             </title>
         <link rel="stylesheet" type="text/css" title="Style" href="../stylesheet.css">
     </head>
@@ -4861,8 +4861,13 @@
  locale stored in a local cache to improve retrieving performance.</td>
                         </tr>
                         <tr class="rowColor">
-                            <td class="colFirst"><code>java.lang.String</code></td><td class="colOne"><code><b><a href="getRemoteAddr.fn.html">getRemoteAddr</a></b>()</code></td><td class="colLast">Returns the Internet Protocol (IP) address of the client that sent the request. This will first check the <code>X-Forwarded-For</code> request header and
- if it's present, then return its first IP address, else just return <code>HttpServletRequest#getRemoteAddr()</code> unmodified.
+                            <td class="colFirst"><code>java.lang.String</code></td><td class="colOne"><code><b><a href="getRemoteAddr.fn.html">getRemoteAddr</a></b>()</code></td><td class="colLast">Returns the Internet Protocol (IP) address of the client that sent the request. This will first check the request headers <code>Forwarded</code>,
+ <code>X-Forwarded-For</code> and <code>X-Real-IP</code> and if any is present, then return its first IP address, else just return
+ <code>HttpServletRequest#getRemoteAddr()</code> unmodified.
+ <p>
+ The client controls these request headers, unless a trusted proxy overwrites them. Do not use this method for security decisions such as rate limiting or
+ access control; use <code>HttpServletRequest#getRemoteAddr()</code> instead, with the servlet container configured to resolve the client IP address from the
+ proxy headers of trusted proxies only.
  <p>
  This is also available in EL as <code>#{faces.remoteAddr}</code>.</td>
                         </tr>
