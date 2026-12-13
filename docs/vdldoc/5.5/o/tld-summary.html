@@ -2,7 +2,7 @@
 <html lang="en" xmlns:vdldoc="http://vdldoc.omnifaces.org" xmlns:fo="http://www.w3.org/1999/XSL/Format" xmlns:jakartaee="https://jakarta.ee/xml/ns/jakartaee">
     <head>
         <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
-        <title>o (OmniFaces 5.5.8 VDL Documentation)
+        <title>o (OmniFaces 5.5.9 VDL Documentation)
             </title>
         <link rel="stylesheet" type="text/css" title="Style" href="../stylesheet.css">
     </head>
@@ -347,6 +347,22 @@
      &lt;o:enableRestorableView/&gt;
  &lt;/f:metadata&gt;
  </pre>
+
+ <h2>Combined with a view action</h2>
+ <p>
+ A <code>&lt;f:viewAction&gt;</code> which initializes a view scoped bean is by default not invoked on postbacks. After the view has been recreated, the bean
+ is however new and empty. To invoke the view action on exactly such a postback, let its <code>onPostback</code> attribute check whether the session is absent
+ or new:
+
+ <pre>
+ &lt;f:metadata&gt;
+     &lt;o:enableRestorableView/&gt;
+     &lt;f:viewAction action="#{bean.init}" onPostback="#{empty session or session.new}" /&gt;
+ &lt;/f:metadata&gt;
+ </pre>
+ <p>
+ The <code>empty session</code> check is needed because <code>#{session}</code> is still <code>null</code> at the moment the <code>onPostback</code> attribute
+ is evaluated, unless the session has already been created earlier in the same request, e.g. by a servlet filter.
 
  <h2>Stateless mode</h2>
  <p>
@@ -1887,7 +1903,7 @@
 
  <pre>
  &lt;h:selectBooleanCheckbox id="agree" value="#{bean.agree}" requiredMessage="You must agree!"&gt;
-     &lt;o:requiredCheckboxValidator" /&gt;
+     &lt;o:requiredCheckboxValidator /&gt;
  &lt;/h:selectBooleanCheckbox&gt;
  </pre>
  <p>
@@ -4413,6 +4429,12 @@
  <p>
  Only when you set <code>immediate="true"</code>, then it will behave the same as the standard <code>&lt;f:viewAction&gt;</code>.
 
+ <h2>Postbacks</h2>
+ <p>
+ Like the standard <code>&lt;f:viewAction&gt;</code>, it is by default not invoked on postbacks, because its <code>onPostback</code> attribute defaults to
+ <code>false</code>. Set <code>onPostback="true"</code> to invoke it on postbacks as well. It then runs in the same <code>INVOKE_APPLICATION</code> phase as
+ the action of the submitted command, right before it.
+
  <h2>Usage</h2>
  <p>
  You can use it the same way as <code>&lt;f:viewAction&gt;</code>, you only need to change <code>f:</code> to <code>o:</code>.
@@ -4469,6 +4491,14 @@
  <p>
  The <code>&lt;o:viewParam&gt;</code> also supports providing a default value via the <code>default</code> attribute. When the parameter is not available,
  then the value specified in <code>default</code> attribute will be set in the model instead. The support was added in OmniFaces 2.2.
+
+ <h2>Order relative to view actions and preRenderView</h2>
+ <p>
+ On a GET request, the view parameters are set in the model during the <code>UPDATE_MODEL_VALUES</code> phase. A <code>&lt;f:viewAction&gt;</code> or
+ <code>&lt;o:viewAction&gt;</code> is by default invoked after that, during the <code>INVOKE_APPLICATION</code> phase. A
+ <code>&lt;f:event type="preRenderView"&gt;</code> listener is invoked after that, at the start of the <code>RENDER_RESPONSE</code> phase. So both can use the
+ converted and validated view parameter values. On a postback, the <code>&lt;o:viewParam&gt;</code> does not set the model again and the view action is by
+ default skipped, while the <code>preRenderView</code> listener is still invoked.
 
  <h2>Usage</h2>
  <p>
@@ -4770,8 +4800,8 @@
  <li>9994999 will appear as 9.99M
  <li>9995000 will appear as 10M
  </ul>
- The default locale is the one as obtained by <code>Faces#getLocale()</code>. If the value is <code>null</code>, <code>NaN</code> or infinity, then this will
- return <code>null</code>.</td>
+ Numbers from 999.5E upward stay in E, e.g. 1E21 will appear as 1000E. The default locale is the one as obtained by <code>Faces#getLocale()</code>. If the
+ value is <code>null</code>, <code>NaN</code> or infinity, then this will return <code>null</code>.</td>
                         </tr>
                         <tr class="altColor">
                             <td class="colFirst"><code>java.lang.String</code></td><td class="colOne"><code><b><a href="formatThousandsForLocale.fn.html">formatThousandsForLocale</a></b>(java.lang.Number, java.lang.Object)</code></td><td class="colLast">Format the given number to nearest 10<sup>n</sup> (rounded to thousands) in the default pattern of the given locale, immediately suffixed (without space)
@@ -4816,8 +4846,8 @@
  <li>9994999 will appear as 9.99 MB
  <li>9995000 will appear as 10 MB
  </ul>
- The default locale is the one as obtained by <code>Faces#getLocale()</code>. If the value is <code>null</code>, <code>NaN</code> or infinity, then this will
- return <code>null</code>.</td>
+ Numbers from 999.5E upward stay in E, e.g. 1E21 will appear as 1000 EB. The default locale is the one as obtained by <code>Faces#getLocale()</code>. If the
+ value is <code>null</code>, <code>NaN</code> or infinity, then this will return <code>null</code>.</td>
                         </tr>
                         <tr class="altColor">
                             <td class="colFirst"><code>java.lang.String</code></td><td class="colOne"><code><b><a href="formatThousandsUnitForLocale.fn.html">formatThousandsUnitForLocale</a></b>(java.lang.Number, java.lang.String, java.lang.Object)</code></td><td class="colLast">Format the given number to nearest 10<sup>n</sup> (rounded to thousands) in the default pattern of the given locale, suffixed with a space, the metric

@@ -2,8 +2,8 @@
 <html lang="en" xmlns:vdldoc="http://vdldoc.omnifaces.org" xmlns:fo="http://www.w3.org/1999/XSL/Format" xmlns:jakartaee="https://jakarta.ee/xml/ns/jakartaee">
     <head>
         <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
-        <title>viewParamValidationFailed (OmniFaces VDL Documentation - Generated Documentation)
-			</title>
+        <title>viewParamValidationFailed (OmniFaces VDL Documentation)
+            </title>
         <meta name="keywords" content="$title">
         <link rel="stylesheet" type="text/css" title="Style" href="../stylesheet.css">
     </head>
@@ -30,13 +30,13 @@
             <ul class="navList">
                 <li>
                     <a target="_top" href="../index.html?o/viewParamValidationFailed.html">
-									Frames
-								</a>
+                                    Frames
+                                </a>
                 </li>
                 <li>
                     <a target="_top" href="viewParamValidationFailed.html">
-									No Frames
-								</a>
+                                    No Frames
+                                </a>
                 </li>
             </ul>
             <ul class="navList" id="alltags_navbar_top">
@@ -46,16 +46,16 @@
             </ul>
             <div>
                 <script type="text/javascript">
-								document.getElementById("alltags_navbar_top").style.display = (window == top) ? "block" : "none";
-							</script>
+                                document.getElementById("alltags_navbar_top").style.display = (window == top) ? "block" : "none";
+                            </script>
             </div>
             <a name="skip-navbar_top"></a>
         </div>
         <div class="header">
             <h1 title="Library" class="title">o</h1>
             <h2 class="title">
-							Tag
-							viewParamValidationFailed</h2>
+                            Tag
+                            viewParamValidationFailed</h2>
         </div>
         <div class="contentContainer">
             <div class="description">
@@ -172,15 +172,14 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr id="sendRedirect" class="rowColor">
-                            <td class="colFirst"><a href="#sendRedirect"><code>sendRedirect</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
+                        <tr id="message" class="rowColor">
+                            <td class="colFirst"><a href="#message"><code>message</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
-					</td><td class="colLast">
+                    </td><td class="colLast">
 				
-					The URL to send redirect to on validation failure. 
-					The same rules apply as with Faces#redirect().
-					This attribute is required when the <code>sendError</code> attribute is absent.
+					The message to send along with the redirect or error.
+					If this attribute is not specified, then by default the validation error message will be used.
 				
 			</td>
                         </tr>
@@ -188,21 +187,22 @@
                             <td class="colFirst"><a href="#sendError"><code>sendError</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.Integer</code>)
-					</td><td class="colLast">
+                    </td><td class="colLast">
 				
 					The HTTP status to send error with on validation failure.
 					This attribute cannot be specified when the <code>sendRedirect</code> is already specified.
 				
 			</td>
                         </tr>
-                        <tr id="message" class="rowColor">
-                            <td class="colFirst"><a href="#message"><code>message</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
+                        <tr id="sendRedirect" class="rowColor">
+                            <td class="colFirst"><a href="#sendRedirect"><code>sendRedirect</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
-					</td><td class="colLast">
+                    </td><td class="colLast">
 				
-					The message to send along with the redirect or error.
-					If this attribute is not specified, then by default the validation error message will be used.
+					The URL to send redirect to on validation failure. 
+					The same rules apply as with Faces#redirect().
+					This attribute is required when the <code>sendError</code> attribute is absent.
 				
 			</td>
                         </tr>
@@ -229,13 +229,13 @@
             <ul class="navList">
                 <li>
                     <a target="_bottom" href="../index.html?o/viewParamValidationFailed.html">
-									Frames
-								</a>
+                                    Frames
+                                </a>
                 </li>
                 <li>
                     <a target="_bottom" href="viewParamValidationFailed.html">
-									No Frames
-								</a>
+                                    No Frames
+                                </a>
                 </li>
             </ul>
             <ul class="navList" id="alltags_navbar_bottom">
@@ -244,8 +244,8 @@
                 </li>
             </ul>
             <script type="text/javascript">
-							document.getElementById("alltags_navbar_bottom").style.display = (window == top) ? "block" : "none";
-						</script><a name="skip-navbar_bottom"></a>
+                            document.getElementById("alltags_navbar_bottom").style.display = (window == top) ? "block" : "none";
+                        </script><a name="skip-navbar_bottom"></a>
         </div>
         <p class="about">
             Output generated by <a href="http://vdldoc.omnifaces.org" target="_blank">Vdldoc</a> View Declaration Language Documentation Generator.

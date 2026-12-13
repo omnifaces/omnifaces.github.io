@@ -2,7 +2,7 @@
 <html lang="en" xmlns:vdldoc="http://vdldoc.omnifaces.org" xmlns:fo="http://www.w3.org/1999/XSL/Format" xmlns:jakartaee="https://jakarta.ee/xml/ns/jakartaee">
     <head>
         <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
-        <title>validateBean (OmniFaces VDL Documentation - Generated Documentation)
+        <title>validateBean (OmniFaces VDL Documentation)
             </title>
         <meta name="keywords" content="$title">
         <link rel="stylesheet" type="text/css" title="Style" href="../stylesheet.css">
@@ -70,7 +70,7 @@
                 per-<code>UICommand</code> or <code>UIInput</code> component basis. Usage example:
                 <pre>
 &lt;h:commandButton&gt;
-    &lt;o:validateBean groups="jakarta.validation.groups.Default,com.example.MyGroup"/&gt;
+    &lt;o:validateBean validationGroups="jakarta.validation.groups.Default,com.example.MyGroup"/&gt;
 &lt;/h:commandButton&gt;
                 </pre>
             
@@ -159,7 +159,9 @@
                     parent <code>UIForm</code>. Other available values are "@all" which will show the message for all
                     invalidated components, "@global" which will show a global message, and "@violating" which will
                     match components by ConstraintViolation Property Path. Any other space separated value will be
-                    treated as client ID of UI input component.
+                    treated as client ID of UI input component. Since OmniFaces 3.14.28, "@violating" can be followed by
+                    a space separated fallback, e.g. "@violating @global", which will be used for class level constraint
+                    violations and violations without a matching component.
                 
             </td>
                         </tr>

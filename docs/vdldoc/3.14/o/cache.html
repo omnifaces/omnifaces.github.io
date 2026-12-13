@@ -2,8 +2,8 @@
 <html lang="en" xmlns:vdldoc="http://vdldoc.omnifaces.org" xmlns:fo="http://www.w3.org/1999/XSL/Format" xmlns:jakartaee="https://jakarta.ee/xml/ns/jakartaee">
     <head>
         <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
-        <title>cache (OmniFaces VDL Documentation - Generated Documentation)
-			</title>
+        <title>cache (OmniFaces VDL Documentation)
+            </title>
         <meta name="keywords" content="$title">
         <link rel="stylesheet" type="text/css" title="Style" href="../stylesheet.css">
     </head>
@@ -30,13 +30,13 @@
             <ul class="navList">
                 <li>
                     <a target="_top" href="../index.html?o/cache.html">
-									Frames
-								</a>
+                                    Frames
+                                </a>
                 </li>
                 <li>
                     <a target="_top" href="cache.html">
-									No Frames
-								</a>
+                                    No Frames
+                                </a>
                 </li>
             </ul>
             <ul class="navList" id="alltags_navbar_top">
@@ -46,16 +46,16 @@
             </ul>
             <div>
                 <script type="text/javascript">
-								document.getElementById("alltags_navbar_top").style.display = (window == top) ? "block" : "none";
-							</script>
+                                document.getElementById("alltags_navbar_top").style.display = (window == top) ? "block" : "none";
+                            </script>
             </div>
             <a name="skip-navbar_top"></a>
         </div>
         <div class="header">
             <h1 title="Library" class="title">o</h1>
             <h2 class="title">
-							Tag
-							cache</h2>
+                            Tag
+                            cache</h2>
         </div>
         <div class="contentContainer">
             <div class="description">
@@ -174,11 +174,28 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr id="key" class="rowColor">
+                        <tr id="disabled" class="rowColor">
+                            <td class="colFirst"><a href="#disabled"><code>disabled</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
+                                <br>
+                                (<i>must evaluate to </i><code>boolean</code>)
+                    </td><td class="colLast">
+				
+					Disables the cache when set to <code>true</code>. Default is <code>false</code>.
+					<p>
+					This attribute can be used to disable the cache (temporarily). In disabled state the children will be rendered directly
+					and cached content (if any) will not be used, nor will the rendering outcome of the children be cached.
+					<p>
+					When the attribute is set to <code>false</code> again any content that was cached before the cache was disabled will be
+					shown again if said content is still available in the cache. The content that was rendered when the cache was disabled
+					has no effect on any such previously cached content.
+				 
+			</td>
+                        </tr>
+                        <tr id="key" class="altColor">
                             <td class="colFirst"><a href="#key"><code>key</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
-					</td><td class="colLast">
+                    </td><td class="colLast">
 				
 					Optional key used to store content in the cache. If no key is specified, a key is calculated
 					based on the client Id of this component.
@@ -191,11 +208,28 @@
 				 
 			</td>
                         </tr>
+                        <tr id="reset" class="rowColor">
+                            <td class="colFirst"><a href="#reset"><code>reset</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
+                                <br>
+                                (<i>must evaluate to </i><code>boolean</code>)
+                    </td><td class="colLast">
+				
+					Resets the cache when set to <code>true</code>. Default is <code>false</code>.
+					<p>
+					This attribute can be used to reset the cache, meaning that the first time the cache component is rendered
+					again, it will re-render its children and will cause any cached value expressions (via <code>o:cacheValue</code>) to be
+					re-evaluated when its next referenced.
+					<p>
+					Note that this value has to remain true until the cache component is rendered, after that it should be set to false
+					again otherwise the cached content will be reset again at the next rendering.
+				 
+			</td>
+                        </tr>
                         <tr id="scope" class="altColor">
                             <td class="colFirst"><a href="#scope"><code>scope</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
-					</td><td class="colLast">
+                    </td><td class="colLast">
 				
 					Optional scope identifier used to set the scope in which caching takes place. If no scope is specified,
 					the default scope "session" will be used.
@@ -212,7 +246,7 @@
                             <td class="colFirst"><a href="#time"><code>time</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
-					</td><td class="colLast">
+                    </td><td class="colLast">
 				
 					Optional amount of time in seconds for which the cached content is valid (TTL). This is counted
 					from the moment content is actually added to the cache. If no time is provided the content will be subject
@@ -236,7 +270,7 @@
                             <td class="colFirst"><a href="#useBuffer"><code>useBuffer</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>boolean</code>)
-					</td><td class="colLast">
+                    </td><td class="colLast">
 				
 					Switches to an alternative method to grab the content generated by the children of this component. Default is <code>false</code>.
 					<p>
@@ -253,40 +287,6 @@
 					In addition to setting this attribute to <code>true</code>, the <code>org.omnifaces.servlet.BufferedHttpServletResponse</code>
 					Servlet Filter needs to be configured to filter the Faces Servlet (or alternatively just the pages for which the buffering
 					method should be used).
-				 
-			</td>
-                        </tr>
-                        <tr id="reset" class="rowColor">
-                            <td class="colFirst"><a href="#reset"><code>reset</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
-                                <br>
-                                (<i>must evaluate to </i><code>boolean</code>)
-					</td><td class="colLast">
-				
-					Resets the cache when set to <code>true</code>. Default is <code>false</code>.
-					<p>
-					This attribute can be used to reset the cache, meaning that the first time the cache component is rendered
-					again, it will re-render its children and will cause any cached value expressions (via <code>o:cacheValue</code>) to be
-					re-evaluated when its next referenced.
-					<p>
-					Note that this value has to remain true until the cache component is rendered, after that it should be set to false
-					again otherwise the cached content will be reset again at the next rendering.
-				 
-			</td>
-                        </tr>
-                        <tr id="disabled" class="altColor">
-                            <td class="colFirst"><a href="#disabled"><code>disabled</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
-                                <br>
-                                (<i>must evaluate to </i><code>boolean</code>)
-					</td><td class="colLast">
-				
-					Disables the cache when set to <code>true</code>. Default is <code>false</code>.
-					<p>
-					This attribute can be used to disable the cache (temporarily). In disabled state the children will be rendered directly
-					and cached content (if any) will not be used, nor will the rendering outcome of the children be cached.
-					<p>
-					When the attribute is set to <code>false</code> again any content that was cached before the cache was disabled will be
-					shown again if said content is still available in the cache. The content that was rendered when the cache was disabled
-					has no effect on any such previously cached content.
 				 
 			</td>
                         </tr>
@@ -313,13 +313,13 @@
             <ul class="navList">
                 <li>
                     <a target="_bottom" href="../index.html?o/cache.html">
-									Frames
-								</a>
+                                    Frames
+                                </a>
                 </li>
                 <li>
                     <a target="_bottom" href="cache.html">
-									No Frames
-								</a>
+                                    No Frames
+                                </a>
                 </li>
             </ul>
             <ul class="navList" id="alltags_navbar_bottom">
@@ -328,8 +328,8 @@
                 </li>
             </ul>
             <script type="text/javascript">
-							document.getElementById("alltags_navbar_bottom").style.display = (window == top) ? "block" : "none";
-						</script><a name="skip-navbar_bottom"></a>
+                            document.getElementById("alltags_navbar_bottom").style.display = (window == top) ? "block" : "none";
+                        </script><a name="skip-navbar_bottom"></a>
         </div>
         <p class="about">
             Output generated by <a href="http://vdldoc.omnifaces.org" target="_blank">Vdldoc</a> View Declaration Language Documentation Generator.

@@ -2,8 +2,8 @@
 <html lang="en" xmlns:vdldoc="http://vdldoc.omnifaces.org" xmlns:fo="http://www.w3.org/1999/XSL/Format" xmlns:jakartaee="https://jakarta.ee/xml/ns/jakartaee">
     <head>
         <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
-        <title>viewAction (OmniFaces VDL Documentation - Generated Documentation)
-			</title>
+        <title>viewAction (OmniFaces VDL Documentation)
+            </title>
         <meta name="keywords" content="$title">
         <link rel="stylesheet" type="text/css" title="Style" href="../stylesheet.css">
     </head>
@@ -30,13 +30,13 @@
             <ul class="navList">
                 <li>
                     <a target="_top" href="../index.html?o/viewAction.html">
-									Frames
-								</a>
+                                    Frames
+                                </a>
                 </li>
                 <li>
                     <a target="_top" href="viewAction.html">
-									No Frames
-								</a>
+                                    No Frames
+                                </a>
                 </li>
             </ul>
             <ul class="navList" id="alltags_navbar_top">
@@ -46,16 +46,16 @@
             </ul>
             <div>
                 <script type="text/javascript">
-								document.getElementById("alltags_navbar_top").style.display = (window == top) ? "block" : "none";
-							</script>
+                                document.getElementById("alltags_navbar_top").style.display = (window == top) ? "block" : "none";
+                            </script>
             </div>
             <a name="skip-navbar_top"></a>
         </div>
         <div class="header">
             <h1 title="Library" class="title">o</h1>
             <h2 class="title">
-							Tag
-							viewAction</h2>
+                            Tag
+                            viewAction</h2>
         </div>
         <div class="contentContainer">
             <div class="description">
@@ -145,7 +145,7 @@
                             <td class="colFirst"><a href="#action"><code>action</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.MethodExpression</code>
                                 <br>
                                 (<i>signature must match </i><code>java.lang.Object action()</code>)
-					</td><td class="colLast">
+                    </td><td class="colLast">
 				
 					<code>MethodExpression</code> representing the application action to invoke when this component is
 					activated by the user. The expression must evaluate to a public method that takes no parameters, and
@@ -159,7 +159,7 @@
                                 <br>
                                 (<i>signature must match </i><code>void actionListener(javax.faces.event.ActionEvent)
 			</code>)
-					</td><td class="colLast">
+                    </td><td class="colLast">
 				
 					<code>MethodExpression</code> representing an action listener method that will be notified when this
 					component is activated by the user. The expression must evaluate to a public method that takes an 
@@ -170,37 +170,14 @@
 				
 			</td>
                         </tr>
-                        <tr id="phase" class="rowColor">
-                            <td class="colFirst"><a href="#phase"><code>phase</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
-                                <br>
-                                (<i>must evaluate to </i><code>java.lang.String</code>)
-					</td><td class="colLast">
-				
-					Specifies the phase in which the action invocation should occur using the name of the phase constant
-					in the PhaseId class (the case does not matter). The value must be one of APPLY_REQUEST_VALUES,
-					PROCESS_VALIDATIONS, UPDATE_MODEL_VALUES, or INVOKE_APPLICATION. The default is INVOKE_APPLICATION.
-				
-			</td>
-                        </tr>
-                        <tr id="if" class="altColor">
+                        <tr id="if" class="rowColor">
                             <td class="colFirst"><a href="#if"><code>if</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>boolean</code>)
-					</td><td class="colLast">
+                    </td><td class="colLast">
 				
 					Invoke the application action only when this attribute evaluates true during the specified phase.
 					The default is true.
-				
-			</td>
-                        </tr>
-                        <tr id="onPostback" class="rowColor">
-                            <td class="colFirst"><a href="#onPostback"><code>onPostback</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
-                                <br>
-                                (<i>must evaluate to </i><code>boolean</code>)
-					</td><td class="colLast">
-				
-					View actions are most commonly used on the initial view request. Therefore, view actions do not
-					operate on postback, by default. This attribute enables a view action to operate on postback.
 				
 			</td>
                         </tr>
@@ -208,7 +185,7 @@
                             <td class="colFirst"><a href="#immediate"><code>immediate</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>boolean</code>)
-					</td><td class="colLast">
+                    </td><td class="colLast">
 				
 					Flag indicating that, if this component is activated by the user, notifications should be delivered
 					to interested listeners and actions immediately (that is, during Apply Request Values phase) rather
@@ -220,9 +197,32 @@
                             <td class="colFirst"><a href="#message"><code>message</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
-					</td><td class="colLast">
+                    </td><td class="colLast">
 				
 					The message to send along with the redirect, if any.
+				
+			</td>
+                        </tr>
+                        <tr id="onPostback" class="altColor">
+                            <td class="colFirst"><a href="#onPostback"><code>onPostback</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
+                                <br>
+                                (<i>must evaluate to </i><code>boolean</code>)
+                    </td><td class="colLast">
+				
+					View actions are most commonly used on the initial view request. Therefore, view actions do not
+					operate on postback, by default. This attribute enables a view action to operate on postback.
+				
+			</td>
+                        </tr>
+                        <tr id="phase" class="rowColor">
+                            <td class="colFirst"><a href="#phase"><code>phase</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
+                                <br>
+                                (<i>must evaluate to </i><code>java.lang.String</code>)
+                    </td><td class="colLast">
+				
+					Specifies the phase in which the action invocation should occur using the name of the phase constant
+					in the PhaseId class (the case does not matter). The value must be one of APPLY_REQUEST_VALUES,
+					PROCESS_VALIDATIONS, UPDATE_MODEL_VALUES, or INVOKE_APPLICATION. The default is INVOKE_APPLICATION.
 				
 			</td>
                         </tr>
@@ -249,13 +249,13 @@
             <ul class="navList">
                 <li>
                     <a target="_bottom" href="../index.html?o/viewAction.html">
-									Frames
-								</a>
+                                    Frames
+                                </a>
                 </li>
                 <li>
                     <a target="_bottom" href="viewAction.html">
-									No Frames
-								</a>
+                                    No Frames
+                                </a>
                 </li>
             </ul>
             <ul class="navList" id="alltags_navbar_bottom">
@@ -264,8 +264,8 @@
                 </li>
             </ul>
             <script type="text/javascript">
-							document.getElementById("alltags_navbar_bottom").style.display = (window == top) ? "block" : "none";
-						</script><a name="skip-navbar_bottom"></a>
+                            document.getElementById("alltags_navbar_bottom").style.display = (window == top) ? "block" : "none";
+                        </script><a name="skip-navbar_bottom"></a>
         </div>
         <p class="about">
             Output generated by <a href="http://vdldoc.omnifaces.org" target="_blank">Vdldoc</a> View Declaration Language Documentation Generator.

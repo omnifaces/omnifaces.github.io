@@ -2,8 +2,8 @@
 <html lang="en" xmlns:vdldoc="http://vdldoc.omnifaces.org" xmlns:fo="http://www.w3.org/1999/XSL/Format" xmlns:jakartaee="https://jakarta.ee/xml/ns/jakartaee">
     <head>
         <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
-        <title>moveComponent (OmniFaces VDL Documentation - Generated Documentation)
-			</title>
+        <title>moveComponent (OmniFaces VDL Documentation)
+            </title>
         <meta name="keywords" content="$title">
         <link rel="stylesheet" type="text/css" title="Style" href="../stylesheet.css">
     </head>
@@ -30,13 +30,13 @@
             <ul class="navList">
                 <li>
                     <a target="_top" href="../index.html?o/moveComponent.html">
-									Frames
-								</a>
+                                    Frames
+                                </a>
                 </li>
                 <li>
                     <a target="_top" href="moveComponent.html">
-									No Frames
-								</a>
+                                    No Frames
+                                </a>
                 </li>
             </ul>
             <ul class="navList" id="alltags_navbar_top">
@@ -46,16 +46,16 @@
             </ul>
             <div>
                 <script type="text/javascript">
-								document.getElementById("alltags_navbar_top").style.display = (window == top) ? "block" : "none";
-							</script>
+                                document.getElementById("alltags_navbar_top").style.display = (window == top) ? "block" : "none";
+                            </script>
             </div>
             <a name="skip-navbar_top"></a>
         </div>
         <div class="header">
             <h1 title="Library" class="title">o</h1>
             <h2 class="title">
-							Tag
-							moveComponent</h2>
+                            Tag
+                            moveComponent</h2>
         </div>
         <div class="contentContainer">
             <div class="description">
@@ -112,21 +112,35 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr id="for" class="rowColor">
-                            <td class="colFirst"><a href="#for"><code>for</code></a></td><td class="colOne"><code>true</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
+                        <tr id="behaviorDefaultEvent" class="rowColor">
+                            <td class="colFirst"><a href="#behaviorDefaultEvent"><code>behaviorDefaultEvent</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
-					</td><td class="colLast">
+                    </td><td class="colLast">
 				
-				   ID of the target component for which the component moving will be done
-				
+					In case the <code>destination</code> is set to BEHAVIOR, the name of the default event that the <b>target</b> component is 'supposed' to have.
+					This normally does not need to be set, but might be needed for some over-eager tag handlers associated with a behavior that in advance try
+					to check whether the behavior event matches with what the component supports.	
+				 
 			</td>
                         </tr>
-                        <tr id="destination" class="altColor">
+                        <tr id="behaviorEvents" class="altColor">
+                            <td class="colFirst"><a href="#behaviorEvents"><code>behaviorEvents</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
+                                <br>
+                                (<i>must evaluate to </i><code>java.lang.String</code>)
+                    </td><td class="colLast">
+				
+					In case the <code>destination</code> is set to BEHAVIOR, the comma separated list events that the <b>target</b> component is 'supposed' to support.
+					This normally does not need to be set, but might be needed for some over-eager tag handlers associated with a behavior that in advance try
+					to check whether the behavior event matches with what the component supports.	
+				 
+			</td>
+                        </tr>
+                        <tr id="destination" class="rowColor">
                             <td class="colFirst"><a href="#destination"><code>destination</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
-					</td><td class="colLast">
+                    </td><td class="colLast">
 				
 					The destination relative to the target component where the source component(s) are moved to. Valid values are
 					<ul>
@@ -140,38 +154,24 @@
 				 
 			</td>
                         </tr>
-                        <tr id="facet" class="rowColor">
+                        <tr id="facet" class="altColor">
                             <td class="colFirst"><a href="#facet"><code>facet</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
-					</td><td class="colLast">
+                    </td><td class="colLast">
 				
 					In case the <code>destination</code> is set to FACET, the name of the facet in the target component to which the components should be moved		
 				 
 			</td>
                         </tr>
-                        <tr id="behaviorDefaultEvent" class="altColor">
-                            <td class="colFirst"><a href="#behaviorDefaultEvent"><code>behaviorDefaultEvent</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
+                        <tr id="for" class="rowColor">
+                            <td class="colFirst"><a href="#for"><code>for</code></a></td><td class="colOne"><code>true</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
-					</td><td class="colLast">
+                    </td><td class="colLast">
 				
-					In case the <code>destination</code> is set to BEHAVIOR, the name of the default event that the <b>target</b> component is 'supposed' to have.
-					This normally does not need to be set, but might be needed for some over-eager tag handlers associated with a behavior that in advance try
-					to check whether the behavior event matches with what the component supports.	
-				 
-			</td>
-                        </tr>
-                        <tr id="behaviorEvents" class="rowColor">
-                            <td class="colFirst"><a href="#behaviorEvents"><code>behaviorEvents</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
-                                <br>
-                                (<i>must evaluate to </i><code>java.lang.String</code>)
-					</td><td class="colLast">
+				   ID of the target component for which the component moving will be done
 				
-					In case the <code>destination</code> is set to BEHAVIOR, the comma separated list events that the <b>target</b> component is 'supposed' to support.
-					This normally does not need to be set, but might be needed for some over-eager tag handlers associated with a behavior that in advance try
-					to check whether the behavior event matches with what the component supports.	
-				 
 			</td>
                         </tr>
                     </tbody>
@@ -197,13 +197,13 @@
             <ul class="navList">
                 <li>
                     <a target="_bottom" href="../index.html?o/moveComponent.html">
-									Frames
-								</a>
+                                    Frames
+                                </a>
                 </li>
                 <li>
                     <a target="_bottom" href="moveComponent.html">
-									No Frames
-								</a>
+                                    No Frames
+                                </a>
                 </li>
             </ul>
             <ul class="navList" id="alltags_navbar_bottom">
@@ -212,8 +212,8 @@
                 </li>
             </ul>
             <script type="text/javascript">
-							document.getElementById("alltags_navbar_bottom").style.display = (window == top) ? "block" : "none";
-						</script><a name="skip-navbar_bottom"></a>
+                            document.getElementById("alltags_navbar_bottom").style.display = (window == top) ? "block" : "none";
+                        </script><a name="skip-navbar_bottom"></a>
         </div>
         <p class="about">
             Output generated by <a href="http://vdldoc.omnifaces.org" target="_blank">Vdldoc</a> View Declaration Language Documentation Generator.
