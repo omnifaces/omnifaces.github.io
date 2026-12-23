@@ -2,7 +2,7 @@
 <html lang="en" xmlns:vdldoc="http://vdldoc.omnifaces.org" xmlns:fo="http://www.w3.org/1999/XSL/Format" xmlns:jakartaee="https://jakarta.ee/xml/ns/jakartaee">
     <head>
         <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
-        <title>validateBean (OmniFaces 5.5.9 VDL Documentation)
+        <title>validateBean (OmniFaces 5.6 VDL Documentation)
             </title>
         <meta name="keywords" content="$title">
         <link rel="stylesheet" type="text/css" title="Style" href="../stylesheet.css">
@@ -166,6 +166,11 @@
  <code>FacesContext#isValidationFailed()</code> in the action method to see if it has failed or not.
 
  <h2>Faces messages</h2>
+ <p>
+ When using <code>&lt;o:validateBean method="validateCopy" /&gt;</code> (which is the default), then a violation of a property is not shown when the
+ associated input component is already invalid by its own conversion or validation. It is only shown once the input component's own validation error is
+ resolved. This also applies when the violation comes from another validation group. Class level violations are not affected, unless their property path
+ refers to the property of such an input component.
  <p>
  By default, the faces message is added with client ID of the parent <code>UIForm</code>.
 

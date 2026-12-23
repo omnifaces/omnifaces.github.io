@@ -1,0 +1,396 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html lang="en" xmlns:vdldoc="http://vdldoc.omnifaces.org" xmlns:fo="http://www.w3.org/1999/XSL/Format" xmlns:jakartaee="https://jakarta.ee/xml/ns/jakartaee">
+    <head>
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+        <title>validateBean (OmniFaces 5.6 VDL Documentation)
+            </title>
+        <meta name="keywords" content="$title">
+        <link rel="stylesheet" type="text/css" title="Style" href="../stylesheet.css">
+    </head>
+    <body>
+        <noscript>
+            <div>JavaScript is disabled on your browser.</div>
+        </noscript>
+        <div class="topNav">
+            <a name="navbar_top"></a><a href="#skip-navbar_top" title="Skip navigation links"></a><a name="navbar_top_firstrow"></a>
+            <ul class="navList" title="Navigation">
+                <li>
+                    <a href="../overview-summary.html">Overview</a>
+                </li>
+                <li>
+                    <a href="tld-summary.html">Library</a>
+                </li>
+                <li class="navBarCell1Rev">Tag</li>
+                <li>
+                    <a href="../help-doc.html">Help</a>
+                </li>
+            </ul>
+        </div>
+        <div class="subNav">
+            <ul class="navList">
+                <li>
+                    <a target="_top" href="../index.html?o/validateBean.html">
+                                    Frames
+                                </a>
+                </li>
+                <li>
+                    <a target="_top" href="validateBean.html">
+                                    No Frames
+                                </a>
+                </li>
+            </ul>
+            <ul class="navList" id="alltags_navbar_top">
+                <li>
+                    <a href="../alltags-noframe.html">All Tags</a>
+                </li>
+            </ul>
+            <div>
+                <script type="text/javascript">
+                                document.getElementById("alltags_navbar_top").style.display = (window == top) ? "block" : "none";
+                            </script>
+            </div>
+            <a name="skip-navbar_top"></a>
+        </div>
+        <div class="header">
+            <h1 title="Library" class="title">o</h1>
+            <h2 class="title">
+                            Tag
+                            validateBean</h2>
+        </div>
+        <div class="contentContainer">
+            <div class="description">
+                <ul class="blockList">
+                    <li class="blockList">
+                        <dl>
+                            <dt>Description:</dt>
+                            <dd>
+                                <div class="block"><p>
+ The <code>&lt;o:validateBean&gt;</code> allows the developer to control bean validation on a per-<code>UICommand</code> or <code>UIInput</code> component basis, as
+ well as validating a given bean at the class level.
+
+ <p>
+ The standard <code>&lt;f:validateBean&gt;</code> only allows validation control on a per-form or a per-request basis (by using multiple tags and conditional
+ EL expressions in its attributes) which may end up in boilerplate code.
+
+ <p>
+ The standard <code>&lt;f:validateBean&gt;</code> also, despite its name, does not actually have any facilities to validate a bean at all.
+
+ <h2>Usage</h2>
+ <p>
+ Some examples
+
+ <p>
+ <b>Control bean validation per component</b>
+
+ <pre>
+ &lt;h:commandButton value="submit" action="#{bean.submit}"&gt;
+     &lt;o:validateBean validationGroups="jakarta.validation.groups.Default,com.example.MyGroup" /&gt;
+ &lt;/h:commandButton&gt;
+ </pre>
+
+ <pre>
+ &lt;h:selectOneMenu value="#{bean.selectedItem}"&gt;
+     &lt;f:selectItems value="#{bean.availableItems}" /&gt;
+     &lt;o:validateBean disabled="true" /&gt;
+     &lt;f:ajax execute="@form" listener="#{bean.itemChanged}" render="@form" /&gt;
+ &lt;/h:selectOneMenu&gt;
+ </pre>
+
+ <p>
+ <b>Validate a bean at the class level</b>
+
+ <pre>
+ &lt;h:inputText value="#{bean.product.item}" /&gt;
+ &lt;h:inputText value="#{bean.product.order}" /&gt;
+
+ &lt;o:validateBean value="#{bean.product}" /&gt;
+ </pre>
+
+ <p>
+ <b>Since OmniFaces 3.8, nested properties are also supported with <code>@jakarta.validation.Valid</code> cascade</b>
+
+ <pre>
+ &lt;h:inputText value="#{bean.product.item}" /&gt;
+ &lt;h:inputText value="#{bean.product.order}" /&gt;
+
+ &lt;o:validateBean value="#{bean}" /&gt;
+ </pre>
+ <p>
+ Whereby the <code>product</code> property looks like this:
+ </p>
+
+ <pre>
+
+ &#64;Valid
+ private Product product;
+ </pre>
+
+ <p>
+ When using <code>&lt;o:validateBean method="validateCopy" /&gt;</code> (which is the default), then only beans, lists, maps and arrays are considered as
+ nested properties and the copied bean will be autopopulated with defaults. If this fails, then consider creating a custom copier as instructed in next
+ section.
+
+ <h2>Class level validation details</h2>
+ <p>
+ In order to validate a bean at the class level, all values from input components should first be actually set on that bean and only thereafter should the
+ bean be validated. This however does not play well with the Faces approach where a model is only updated when validation passes. But for class level
+ validation we seemingly can not validate until the model is updated. To break this tie, a <em>copy</em> of the model bean is made first, and then values are
+ stored in this copy and validated there. If validation passes, the original bean is updated.
+
+ <p>
+ A bean is copied using the following strategies (in the order indicated):
+ <ol>
+ <li><b>Cloning</b> - Bean must implement the <code>Cloneable</code> interface and support cloning according to the rules of that interface. See
+ <code>CloneCopier</code>
+ <li><b>Serialization</b> - Bean must implement the <code>Serializable</code> interface and support serialization according to the rules of that interface. See
+ <code>SerializationCopier</code>
+ <li><b>Copy constructor</b> - Bean must have an additional constructor (next to the default constructor) taking a single argument of its own type that
+ initializes itself with the values of that passed in type. See <code>CopyCtorCopier</code>
+ <li><b>New instance</b> - Bean should have a public no arguments (default) constructor. Every official JavaBean satisfies this requirement. Note that in this
+ case no copy is made of the original bean, but just a new instance is created. See <code>NewInstanceCopier</code>
+ </ol>
+
+ <p>
+ If the above order is not ideal, or if an custom copy strategy is needed (e.g. when it's only needed to copy a few fields for the validation) a strategy can
+ be supplied explicitly via the <code>copier</code> attribute. The value of this attribute can be any of the build-in copier implementations given above, or
+ can be a custom implementation of the <code>Copier</code> interface.
+ <p>
+ If the copying strategy is not possible due to technical limitations, then you could set <code>method</code> attribute to <code>"validateActual"</code>.
+
+ <pre>
+ &lt;o:validateBean value="#{bean.product}" method="validateActual" /&gt;
+ </pre>
+ <p>
+ This will update the model values and run the validation after update model values phase instead of the validations phase. The disadvantage is that the
+ invalid values remain in the model and that the action method is anyway invoked. You would need an additional check for
+ <code>FacesContext#isValidationFailed()</code> in the action method to see if it has failed or not.
+
+ <h2>Faces messages</h2>
+ <p>
+ When using <code>&lt;o:validateBean method="validateCopy" /&gt;</code> (which is the default), then a violation of a property is not shown when the
+ associated input component is already invalid by its own conversion or validation. It is only shown once the input component's own validation error is
+ resolved. This also applies when the violation comes from another validation group. Class level violations are not affected, unless their property path
+ refers to the property of such an input component.
+ <p>
+ By default, the faces message is added with client ID of the parent <code>UIForm</code>.
+
+ <pre>
+ &lt;h:form id="formId"&gt;
+     ...
+     &lt;h:message for="formId" /&gt;
+     &lt;o:validateBean ... /&gt;
+ &lt;/h:form&gt;
+ </pre>
+ <p>
+ The faces message can also be shown for all invalidated components using <code>showMessageFor="@all"</code>.
+
+ <pre>
+ &lt;h:form&gt;
+     &lt;h:inputText id="foo" /&gt;
+     &lt;h:message for="foo" /&gt;
+     &lt;h:inputText id="bar" /&gt;
+     &lt;h:message for="bar" /&gt;
+     ...
+     &lt;o:validateBean ... showMessageFor="@all" /&gt;
+ &lt;/h:form&gt;
+ </pre>
+ <p>
+ The faces message can also be shown as global message using <code>showMessageFor="@global"</code>.
+
+ <pre>
+ &lt;h:form&gt;
+     ...
+     &lt;o:validateBean ... showMessageFor="@global" /&gt;
+ &lt;/h:form&gt;
+ &lt;h:messages globalOnly="true" /&gt;
+ </pre>
+ <p>
+ The faces message can also be shown for specific components referenced by a space separated collection of their client IDs in <code>showMessageFor</code>
+ attribute.
+
+ <pre>
+ &lt;h:form&gt;
+     &lt;h:inputText id="foo" /&gt;
+     &lt;h:message for="foo" /&gt;
+     &lt;h:inputText id="bar" /&gt;
+     &lt;h:message for="bar" /&gt;
+     ...
+     &lt;o:validateBean ... showMessageFor="foo bar" /&gt;
+ &lt;/h:form&gt;
+ </pre>
+ <p>
+ The faces message can also be shown for components which match <code>jakarta.validation.ConstraintViolation#getPropertyPath() Property Path of the
+ ConstraintViolation</code> using <code>showMessageFor="@violating"</code>. When no matching component can be found, the violation is not displayed and does not
+ fail validation, so that bean properties which are not bound to any input component in the form cannot block the form submit. A class level constraint
+ violation matches all components bound to the validated bean.
+
+ <pre>
+ &lt;h:form&gt;
+     ...
+     &lt;h:inputText id="foo" value="#{bean.product.item}" /&gt;
+
+     &lt;!-- Messages where ConstraintViolation PropertyPath is "item" are shown here: --&gt;
+     &lt;h:message for="foo" /&gt;
+     ...
+     &lt;o:validateBean ... value="#{bean.product}" showMessageFor="@violating" /&gt;
+ &lt;/h:form&gt;
+ </pre>
+ <p>
+ Since OmniFaces 3.14.28, a fallback can be specified after <code>@violating</code>, separated by a space. This can be <code>@form</code>, <code>@all</code>,
+ <code>@global</code>, or a space separated collection of client IDs. Class level constraint violations and violations without a matching component will then
+ fail validation and be shown for the fallback. With <code>@all</code> and client IDs, the components are invalidated and labeled as described above. With
+ <code>@form</code> and <code>@global</code>, the message is only added, without label and without invalidating any component.
+
+ <pre>
+ &lt;h:form id="formId"&gt;
+     ...
+     &lt;!-- Class level and unmatched messages are shown here: --&gt;
+     &lt;h:message for="formId" /&gt;
+     ...
+     &lt;h:inputText id="foo" value="#{bean.product.item}" /&gt;
+
+     &lt;!-- Messages where ConstraintViolation PropertyPath is "item" are shown here: --&gt;
+     &lt;h:message for="foo" /&gt;
+     ...
+     &lt;o:validateBean ... value="#{bean.product}" showMessageFor="@violating @form" /&gt;
+ &lt;/h:form&gt;
+ </pre>
+ <p>
+ The <code>showMessageFor</code> attribute accepts at most two keywords, and only in the form of <code>@violating</code> followed by a fallback keyword. Any
+ other combination of keywords, or of keywords and client IDs, is logged as warning, and then only its first valid part is used. For example,
+ <code>@all @global</code> is treated as <code>@all</code>, and <code>@violating @global @form</code> is treated as <code>@violating @global</code>.
+ <p>
+ The <code>showMessageFor</code> attribute is new since OmniFaces 2.6 and it defaults to <code>@form</code>. When <code>method="validateActual"</code> is
+ used, the validated input components are not collected. In that case <code>@all</code>, also as fallback of <code>@violating</code>, does not show any
+ message, and <code>@form</code> and <code>@global</code> show the message without labels.
+
+ <h3>Message format</h3>
+ <p>
+ The faces message uses a predefined message format, which corresponds to the value of <code>BeanValidator#MESSAGE_ID</code> in the message bundle. The default
+ message format of <code>{1}: {0}</code> prepends the labels of all the validated fields. This is useful in the case of validating a single bean property, but
+ sometimes confusing in the case of validating a bean with many properties.
+ <p>
+ In a form containing properties like <i>First Name</i>, <i>Last Name</i>, <i>Address</i>, <i>Zip Code</i>, and <i>Phone Number</i> where at the bean level,
+ at least one of the name fields must be non-null, overriding the message format can help make a more clear error message.
+ <p>
+ This can be done by overriding the <code>BeanValidator#MESSAGE_ID</code> line in the message bundle:
+
+ <pre>
+ jakarta.faces.validator.BeanValidator.MESSAGE = Errors encountered: {0}
+ </pre>
+ <p>
+ However, this change affects all bean validation messages site-wide. In case you'd like to fine-tune the bean validation message on a
+ per-<code>&lt;o:validateBean&gt;</code>-basis, then you can since OmniFaces 3.12 use the <code>messageFormat</code> attribute. Any <code>{0}</code>
+ placeholder will be substituted with the error message and any <code>{1}</code> placeholder will be substituted with the labels of all validated fields.
+
+ <pre>
+ &lt;!-- Displays: "First Name, Last Name, Address, Zip Code, Phone Number: First Name and Last Name cannot both be null" --&gt;
+ &lt;o:validateBean /&gt;
+
+ &lt;!-- Displays: "Errors encountered: First Name and Last Name cannot both be null" --&gt;
+ &lt;o:validateBean messageFormat="Errors encountered: {0}" /&gt;"
+ </pre></div>
+                            </dd>
+                        </dl>
+                    </li>
+                </ul>
+            </div>
+            <div class="summary">
+                <table class="overviewSummary" border="0" cellpadding="3" cellspacing="0" summary="Attribute summary table, listing attribute information">
+                    <caption>
+                        <span>Attributes</span><span class="tabEnd">&nbsp;</span>
+                    </caption>
+                    <thead>
+                        <tr>
+                            <th class="colFirst">Name</th><th class="colOne">Required</th><th class="colOne">Type</th><th class="colLast">Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr id="copier" class="rowColor">
+                            <td class="colFirst"><a href="#copier"><code>copier</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
+                                <br>
+                                (<i>must evaluate to </i><code>java.lang.String</code>)
+                    </td><td class="colLast">Set the bean copy strategy to use in case 'value' attribute is specified and the 'method' attribute is set (or defaulted) to 'validateCopy'. This attribute is ignored when the 'value' attribute is unspecified, or when the 'method' attribute is not set to 'validateCopy'.</td>
+                        </tr>
+                        <tr id="disabled" class="altColor">
+                            <td class="colFirst"><a href="#disabled"><code>disabled</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
+                                <br>
+                                (<i>must evaluate to </i><code>java.lang.String</code>)
+                    </td><td class="colLast">A boolean value enabling page level determination of whether or not this validator is enabled.</td>
+                        </tr>
+                        <tr id="messageFormat" class="rowColor">
+                            <td class="colFirst"><a href="#messageFormat"><code>messageFormat</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
+                                <br>
+                                (<i>must evaluate to </i><code>java.lang.String</code>)
+                    </td><td class="colLast">The faces message format. Any "{0}" placeholder will be substituted with the error message and any "{1}" placeholder will be substituted with the labels of all validated fields.</td>
+                        </tr>
+                        <tr id="method" class="altColor">
+                            <td class="colFirst"><a href="#method"><code>method</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
+                                <br>
+                                (<i>must evaluate to </i><code>java.lang.String</code>)
+                    </td><td class="colLast">Set the class level validation method, which can be either 'validateCopy' or 'validateActual'. Defaults to 'validateCopy'. This attribute is ignored when the 'value' attribute is unspecified.</td>
+                        </tr>
+                        <tr id="showMessageFor" class="rowColor">
+                            <td class="colFirst"><a href="#showMessageFor"><code>showMessageFor</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
+                                <br>
+                                (<i>must evaluate to </i><code>java.lang.String</code>)
+                    </td><td class="colLast">The identifier for which this validator should show the message. Defaults to "@form" which is the parent UIForm. Other available values are "@all", "@invalid", "@global" and "@violating". Any other space separated value will be treated as client ID of UI input component. Since OmniFaces 3.14.28, "@violating" can be followed by a space separated fallback, e.g. "@violating @global", which will be used for class level constraint violations and violations without a matching component.</td>
+                        </tr>
+                        <tr id="validationGroups" class="altColor">
+                            <td class="colFirst"><a href="#validationGroups"><code>validationGroups</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
+                                <br>
+                                (<i>must evaluate to </i><code>java.lang.String</code>)
+                    </td><td class="colLast">A comma-separated list of validation groups. A validation group is a fully-qualified class name.</td>
+                        </tr>
+                        <tr id="value" class="rowColor">
+                            <td class="colFirst"><a href="#value"><code>value</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
+                                <br>
+                                (<i>must evaluate to </i><code>java.lang.String</code>)
+                    </td><td class="colLast">If specified, then only the given bean will be validated at class level. If unspecified, then only the bean properties bound to the in the current request processed/executed input fields will be validated "as usual".</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="bottomNav">
+            <a name="navbar_bottom"></a><a href="#skip-navbar_bottom" title="Skip navigation links"></a><a name="navbar_bottom_firstrow"></a>
+            <ul class="navList" title="Navigation">
+                <li>
+                    <a href="../overview-summary.html">Overview</a>
+                </li>
+                <li>
+                    <a href="tld-summary.html">Library</a>
+                </li>
+                <li class="navBarCell1Rev">Tag</li>
+                <li>
+                    <a href="../help-doc.html">Help</a>
+                </li>
+            </ul>
+        </div>
+        <div class="subNav">
+            <ul class="navList">
+                <li>
+                    <a target="_bottom" href="../index.html?o/validateBean.html">
+                                    Frames
+                                </a>
+                </li>
+                <li>
+                    <a target="_bottom" href="validateBean.html">
+                                    No Frames
+                                </a>
+                </li>
+            </ul>
+            <ul class="navList" id="alltags_navbar_bottom">
+                <li>
+                    <a href="../alltags-noframe.html">All Tags</a>
+                </li>
+            </ul>
+            <script type="text/javascript">
+                            document.getElementById("alltags_navbar_bottom").style.display = (window == top) ? "block" : "none";
+                        </script><a name="skip-navbar_bottom"></a>
+        </div>
+        <p class="about">
+            Output generated by <a href="http://vdldoc.omnifaces.org" target="_blank">Vdldoc</a> View Declaration Language Documentation Generator.
+        </p>
+    </body>
+</html>

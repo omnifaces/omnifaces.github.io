@@ -2,7 +2,7 @@
 <html lang="en" xmlns:vdldoc="http://vdldoc.omnifaces.org" xmlns:fo="http://www.w3.org/1999/XSL/Format" xmlns:jakartaee="https://jakarta.ee/xml/ns/jakartaee">
     <head>
         <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
-        <title>o (OmniFaces 5.5.9 VDL Documentation)
+        <title>o (OmniFaces 5.6 VDL Documentation)
             </title>
         <link rel="stylesheet" type="text/css" title="Style" href="../stylesheet.css">
     </head>
@@ -746,8 +746,9 @@
                         <tr class="altColor">
                             <td class="colOne"><b><a href="highlight.html">highlight</a></b></td><td class="colLast"><p>
  The <code>&lt;o:highlight&gt;</code> is a helper component which highlights all invalid <code>UIInput</code> components and the associated labels by adding an
- error style class to them. Additionally, it by default focuses the first invalid <code>UIInput</code> component. The <code>&lt;o:highlight /&gt;</code> component
- can be placed anywhere in the view, as long as there's only one of it. Preferably put it somewhere in the master template for forms.
+ error style class to them. Additionally, it by default focuses the first invalid <code>UIInput</code> component. It can also highlight all changed inputs. The
+ <code>&lt;o:highlight /&gt;</code> component can be placed anywhere in the view, as long as there's only one of it. Preferably put it somewhere in the master
+ template for forms.
 
  <pre>
  &lt;h:form&gt;
@@ -757,6 +758,8 @@
  &lt;/h:form&gt;
  &lt;o:highlight /&gt;
  </pre>
+
+ <h2>Invalid inputs</h2>
  <p>
  The default error style class name is <code>error</code>. You need to specify a CSS style associated with the class yourself. For example,
 
@@ -769,19 +772,55 @@
  }
  </pre>
  <p>
- You can override the default error style class by the <code>styleClass</code> attribute:
+ You can override the default error style class by the <code>errorClass</code> attribute. It accepts multiple space separated style classes, as does the
+ <code>changedClass</code> attribute.
 
  <pre>
- &lt;o:highlight styleClass="invalid" /&gt;
+ &lt;o:highlight errorClass="invalid" /&gt;
  </pre>
  <p>
  You can disable the default focus on the first invalid input element setting the <code>focus</code> attribute.
 
  <pre>
- &lt;o:highlight styleClass="invalid" focus="false" /&gt;
+ &lt;o:highlight errorClass="invalid" focus="false" /&gt;
  </pre>
  <p>
- Since version 2.5, the error style class will be removed from the input element and its associated label when the enduser starts using the input element.</td>
+ Since version 2.5, the error style class will be removed from the input element and its associated label when the enduser starts using the input element.
+
+ <h2>Changed inputs</h2>
+ <p>
+ Since version 5.6, you can also highlight all inputs whose value has been changed by the enduser, by specifying the <code>changedClass</code> attribute.
+ There is no default changed style class; when the attribute is absent, then changed inputs are not highlighted.
+
+ <pre>
+ &lt;o:highlight changedClass="changed" /&gt;
+ </pre>
+ <p>
+ You need to specify a CSS style associated with the class yourself. For example,
+
+ <pre>
+ .changed:not(label) {
+     outline: 2px solid #f90;
+ }
+ </pre>
+ <p>
+ Note that the theme of a component library can override it while the input has focus. If the highlight must stay visible during focus, then use a more
+ specific selector, for example with the ID of the form.
+
+ <pre>
+ #form .changed:not(label) {
+     outline: 2px solid #f90;
+ }
+ </pre>
+ <p>
+ The changed style class will be added to the input element and its associated label when the value differs from the initial value, and it will be removed
+ when the enduser changes the value back to the initial value. The initial value is the value during page load. It is retained when the input element is
+ updated by an ajax request which is fired by an input component, such as <code>&lt;h:inputText&gt;&lt;f:ajax render="@this" /&gt;&lt;/h:inputText&gt;</code>.
+ <p>
+ When an ajax request is fired by any other component, such as a command button, and there is no validation error, then the submitted values of all executed
+ inputs and the current values of all updated inputs become the new initial values. An immediate command button does not process the inputs, so then only the
+ updated inputs get a new initial value. Note that a non-ajax submit always loads a new page and thus also sets new initial values, also when there is a
+ validation error.</td>
                         </tr>
                         <tr class="rowColor">
                             <td class="colOne"><b><a href="ignoreValidationFailed.html">ignoreValidationFailed</a></b></td><td class="colLast"><p>
@@ -1205,8 +1244,7 @@
  see them.
  <p>
  On initial render, the component writes a wrapper element with a placeholder (optional, see "Placeholder" below) and schedules a viewport intersection
- listener on it via <code>OmniFaces.js</code>, which uses <code>IntersectionObserver</code> when available and falls back to
- <code>scroll</code>/<code>resize</code>/<code>orientationChange</code> listeners otherwise. As soon as the wrapper intersects the viewport, a single
+ listener on it via <code>OmniFaces.js</code>, which uses <code>IntersectionObserver</code>. As soon as the wrapper intersects the viewport, a single
  <code>faces.ajax.request</code> targeting its own client id is fired. During that request, the component detects the trigger, invokes the optional listener
  with a <code>LazyPanelEvent</code> argument, flips its <code>loaded</code> flag, and renders its children in place of the placeholder.
 
@@ -1877,6 +1915,126 @@
  of the page it is rendered on.</td>
                         </tr>
                         <tr class="altColor">
+                            <td class="colOne"><b><a href="qrCode.html">qrCode</a></b></td><td class="colLast"><p>
+ The <code>&lt;o:qrCode&gt;</code> is a component which renders the given value as a QR code, in an inline SVG image.
+ <p>
+ The image is part of the page itself. There is no second request and no JavaScript.
+
+ <h2>Usage</h2>
+
+ <pre>
+ &lt;o:qrCode value="https://example.com" alt="Link to example.com" /&gt;
+ &lt;o:qrCode value="#{bean.ticketCode}" alt="Your ticket" errorCorrection="H" styleClass="ticket" /&gt;
+ </pre>
+ <p>
+ The <code>value</code> is the text to encode. Any other object is converted by its <code>Object#toString()</code>. The text is encoded as UTF-8. An
+ <code>IllegalArgumentException</code> is thrown when it does not fit in a QR code. The most is 2953 bytes with error correction level <code>L</code>, 2331 with
+ <code>M</code>, 1663 with <code>Q</code> and 1273 with <code>H</code>, and one byte less when the text has non-ASCII characters.
+ <p>
+ The <code>alt</code> is the text for screen readers. When it is absent, then the image is hidden from screen readers.
+ <p>
+ Here is an example for the MFA setup of an authenticator app. The user can also type the secret, e.g. when the page is opened on the phone itself. See also
+ the section about secrets below.
+
+ <pre>
+ &lt;p&gt;Scan this QR code with your authenticator app:&lt;/p&gt;
+ &lt;o:qrCode value="#{mfaSetup.uri}" alt="QR code for your authenticator app" /&gt;
+ &lt;p&gt;Or enter this key: &lt;code&gt;#{mfaSetup.secret}&lt;/code&gt;&lt;/p&gt;
+ </pre>
+
+ <pre>
+ &#64;Named
+ &#64;RequestScoped
+ public class MfaSetup {
+
+     &#64;Inject
+     private UserService userService;
+
+     private String uri;
+     private String secret;
+
+     &#64;PostConstruct
+     public void init() {
+         User user = userService.getCurrentUser();
+         secret = user.getTotpSecret(); // In Base32.
+         uri = "otpauth://totp/Example:" + Utils.encodeURI(user.getEmail()) + "?secret=" + secret + "&amp;issuer=Example";
+     }
+
+     public String getUri() {
+         return uri;
+     }
+
+     public String getSecret() {
+         return secret;
+     }
+
+ }
+ </pre>
+
+ <h2>Error correction</h2>
+ <p>
+ The <code>errorCorrection</code> is how much of the QR code may be damaged or covered: <code>L</code> (about 7%), <code>M</code> (about 15%, the default),
+ <code>Q</code> (about 25%) or <code>H</code> (about 30%). A higher level gives a QR code with more and thus smaller modules. The default is fine for a
+ screen. Consider a higher level when the page will be printed.
+
+ <h2>Size</h2>
+ <p>
+ Each module is by default 4 pixels wide, so a longer value gives a larger image. You can set any other size by CSS without loss of quality.
+
+ <pre>
+ .ticket {
+     width: 10em;
+     height: 10em;
+ }
+ </pre>
+ <p>
+ The light border of 4 modules is part of the QR code, because a scanner needs it to find the code.
+
+ <h2>Colors</h2>
+ <p>
+ The modules are by default black on a white background, also on a dark page. The background includes the light border. You can set other colors by CSS on the
+ <code>path</code> and the <code>rect</code>. A CSS border on the component itself is drawn around the light border.
+
+ <pre>
+ .ticket {
+     border: 1px solid gray;
+ }
+ .ticket rect { &#47;* Background. *&#47;
+     fill: #ffffe0;
+ }
+ .ticket path { &#47;* Modules. *&#47;
+     fill: navy;
+ }
+ </pre>
+ <p>
+ Keep the modules clearly darker than the background, because not every scanner can read light modules on a dark background.
+
+ <h2>Ajax</h2>
+ <p>
+ The component can be updated by ajax on its own <code>id</code>. When the value is <code>null</code> or empty, then an invisible placeholder is rendered, so
+ that a next ajax update can find it, and an ajax update which clears the value also removes the QR code from the page.
+
+ <h2>Secrets</h2>
+ <p>
+ The value is only sent to the browser, as part of the page. When the <code>value</code> attribute is an EL expression, then the component does not store the
+ value anywhere. This makes it suitable for a secret, such as the <code>otpauth://</code> URI for an authenticator app. A value which is set by
+ <code>#setValue(Object)</code> becomes part of the view state.
+ <p>
+ The browser may however cache the page, and thus also the secret. Map the <code>CacheControlFilter</code> without <code>expires</code> on such a page, so that the
+ browser is told not to store it.
+
+ <pre>
+ &lt;filter&gt;
+     &lt;filter-name&gt;noCache&lt;/filter-name&gt;
+     &lt;filter-class&gt;org.omnifaces.filter.CacheControlFilter&lt;/filter-class&gt;
+ &lt;/filter&gt;
+ &lt;filter-mapping&gt;
+     &lt;filter-name&gt;noCache&lt;/filter-name&gt;
+     &lt;url-pattern&gt;/mfa.xhtml&lt;/url-pattern&gt;
+ &lt;/filter-mapping&gt;
+ </pre></td>
+                        </tr>
+                        <tr class="rowColor">
                             <td class="colOne"><b><a href="requiredCheckboxValidator.html">requiredCheckboxValidator</a></b></td><td class="colLast"><p>
  The <code>omnifaces.RequiredCheckboxValidator</code> is intented to solve a peculiar problem with <code>required="true"</code> attribute of
  <code>UISelectBoolean</code> components like <code>&lt;h:selectBooleanCheckbox&gt;</code>. If you want to require the user to tick the desired checkbox, you would
@@ -1911,12 +2069,12 @@
  in custom <code>&lt;message-bundle&gt;</code> in <code>faces-config.xml</code>. If it's absent, then it will default to <blockquote>{0}: a tick is
  required"</blockquote></td>
                         </tr>
-                        <tr class="rowColor">
+                        <tr class="altColor">
                             <td class="colOne"><b><a href="resolveComponent.html">resolveComponent</a></b></td><td class="colLast"><p>
  The <code>&lt;o:resolveComponent&gt;</code> component is a utility component via which a component can be looked up by its ID and a reference to it put in
  either the "facelet scope" (default) or the request scope.</td>
                         </tr>
-                        <tr class="altColor">
+                        <tr class="rowColor">
                             <td class="colOne"><b><a href="resourceInclude.html">resourceInclude</a></b></td><td class="colLast"><p>
  The <code>&lt;o:resourceInclude&gt;</code> component can be used to catch the output from a JSP or Servlet resource and render it as output to the Faces
  writer. In effect, this allows you to include both Servlets and JSP pages in e.g. Facelets.
@@ -1924,7 +2082,7 @@
  Note that this isn't recommended as a lasting solution, but it might ease a migration from legacy JSP with smelly scriptlets and all on them to a more sane
  and modern Facelets application.</td>
                         </tr>
-                        <tr class="rowColor">
+                        <tr class="altColor">
                             <td class="colOne"><b><a href="scriptErrorHandler.html">scriptErrorHandler</a></b></td><td class="colLast"><p>
  The <code>&lt;o:scriptErrorHandler&gt;</code> is a component that catches uncaught JavaScript errors and unhandled promise rejections on the client and sends
  them to the server via <code>navigator.sendBeacon()</code>, where they are fired as <code>ScriptError</code> CDI events. This allows server-side logging of
@@ -1989,7 +2147,7 @@
  message, source URL, and line number. The deduplication queue size and expiry time can be configured via the <code>maxRecentErrors</code> and
  <code>errorExpiry</code> attributes, which default to 100 and 1 minute respectively.</td>
                         </tr>
-                        <tr class="altColor">
+                        <tr class="rowColor">
                             <td class="colOne"><b><a href="scriptParam.html">scriptParam</a></b></td><td class="colLast"><p>
  The <code>&lt;o:scriptParam&gt;</code> is a component that extends the standard <code>&lt;f:viewParam&gt;</code> with support for setting results of
  client-side evaluated JavaScript code in bean.
@@ -2097,7 +2255,7 @@
  <p>
  This is useful in case you want to preload the model for whatever is rendered by <code>&lt;o:scriptParam render&gt;</code>.</td>
                         </tr>
-                        <tr class="rowColor">
+                        <tr class="altColor">
                             <td class="colOne"><b><a href="selectItemGroups.html">selectItemGroups</a></b></td><td class="colLast"><p>
  The <code>o:selectItemGroups</code> is an extension of <code>UISelectItems</code> which allows you to iterate over a nested collection representing groups of
  select items. This is basically the <code>UIComponent</code> counterpart of <code>jakarta.faces.model.SelectItemGroup</code>.
@@ -2115,7 +2273,7 @@
  &lt;/h:selectOneMenu&gt;
  </pre></td>
                         </tr>
-                        <tr class="altColor">
+                        <tr class="rowColor">
                             <td class="colOne"><b><a href="selectItemsConverter.html">selectItemsConverter</a></b></td><td class="colLast"><p>
  The <code>omnifaces.SelectItemsConverter</code> allows you to populate a selection component with complex Java model objects (entities) as value of
  <code>&lt;f:selectItems&gt;</code> and have Faces convert those automatically back without the need to provide a custom converter which may need to do the
@@ -2185,7 +2343,7 @@
  An alternative is to switch to <code>SelectItemsIndexConverter</code>, which will convert based on the position (index) of the selected item in the list instead
  of the <code>#toString()</code> of the selected item.</td>
                         </tr>
-                        <tr class="rowColor">
+                        <tr class="altColor">
                             <td class="colOne"><b><a href="selectItemsIndexConverter.html">selectItemsIndexConverter</a></b></td><td class="colLast"><p>
  The <code>omnifaces.SelectItemsIndexConverter</code> is a variant of the <code>SelectItemsConverter</code> which automatically converts based on the position
  (index) of the selected item in the list instead of the <code>#toString()</code> of the selected item.
@@ -2226,7 +2384,7 @@
  property of a view scoped or broader scoped bean).</li>
  </ul></td>
                         </tr>
-                        <tr class="altColor">
+                        <tr class="rowColor">
                             <td class="colOne"><b><a href="sitemapUrl.html">sitemapUrl</a></b></td><td class="colLast"><p>
  The <code>&lt;o:sitemapUrl&gt;</code> is a component which renders the given target URL or Faces view ID as a sitemap URL with support for adding additional
  query string parameters to the URL via nested <code>&lt;f:param&gt;</code> and <code>&lt;o:param&gt;</code>.
@@ -2283,7 +2441,7 @@
  &lt;/urlset&gt;
  </pre></td>
                         </tr>
-                        <tr class="rowColor">
+                        <tr class="altColor">
                             <td class="colOne"><b><a href="skipValidators.html">skipValidators</a></b></td><td class="colLast"><p>
  The <code>&lt;o:skipValidators&gt;</code> taghandler allows the developer to entirely skip validation when executing an <code>UICommand</code> or
  <code>ClientBehaviorHolder</code> action. This taghandler must be placed inside an <code>UICommand</code> or <code>ClientBehaviorHolder</code> component (client behavior
@@ -2310,7 +2468,7 @@
  <p>
  Note that converters will still run and that model values will still be updated. This behavior is by design.</td>
                         </tr>
-                        <tr class="altColor">
+                        <tr class="rowColor">
                             <td class="colOne"><b><a href="socket.html">socket</a></b></td><td class="colLast"><p>
  The <code>&lt;o:socket&gt;</code> is an <code>UIComponent</code> whith opens an one-way (server to client) web socket based push connection in client side which
  can be reached from server side via <code>PushContext</code> interface injected in any CDI/container managed artifact via <code>&#64;</code><code>Push</code>
@@ -2985,7 +3143,7 @@
  If you pass a <code>Map&lt;String,V&gt;</code> or a JavaBean as push message object, then all entries/properties will transparently be available as request
  parameters in the command script method <code>#{bean.pushed}</code>.</td>
                         </tr>
-                        <tr class="rowColor">
+                        <tr class="altColor">
                             <td class="colOne"><b><a href="sse.html">sse</a></b></td><td class="colLast"><p>
  The <code>&lt;o:sse&gt;</code> is an <code>UIComponent</code> which opens an one-way (server to client) SSE (Server-Sent Events) based push connection in client
  side which can be reached from server side via <code>PushContext</code> interface injected in any CDI/container managed artifact via
@@ -3654,7 +3812,7 @@
  If you pass a <code>Map&lt;String,V&gt;</code> or a JavaBean as push message object, then all entries/properties will transparently be available as request
  parameters in the command script method <code>#{bean.pushed}</code>.</td>
                         </tr>
-                        <tr class="altColor">
+                        <tr class="rowColor">
                             <td class="colOne"><b><a href="tagAttribute.html">tagAttribute</a></b></td><td class="colLast"><p>
  The <code>&lt;o:tagAttribute&gt;</code> is a tag handler that can be used to explicitly declare a tag attribute on a Facelets tag file. This makes sure that
  any tag attribute with the same name on a parent tag file is cleared out, which does not properly happen in Mojarra.
@@ -3709,7 +3867,7 @@
  the Faces implementation. Setting a name which the same tag file already declared keeps that name shielded for the remainder of that tag file. Declaring the
  attribute also does not affect the enclosing tag file: it keeps its own value in the markup which follows the nested tag file.</td>
                         </tr>
-                        <tr class="rowColor">
+                        <tr class="altColor">
                             <td class="colOne"><b><a href="toCollectionConverter.html">toCollectionConverter</a></b></td><td class="colLast"><p>
  The <code>omnifaces.ToCollectionConverter</code> is intented to convert submitted <code>String</code> values to a Java collection based on a delimiter.
  Additionally, it trims any whitespace around each delimited submitted value. This is useful for among others comma separated value inputs.
@@ -3747,7 +3905,7 @@
  &lt;/h:inputText&gt;
  </pre></td>
                         </tr>
-                        <tr class="altColor">
+                        <tr class="rowColor">
                             <td class="colOne"><b><a href="toLowerCaseConverter.html">toLowerCaseConverter</a></b></td><td class="colLast"><p>
  The <code>omnifaces.ToLowerCaseConverter</code> is intented to convert submitted <code>String</code> values to lower case based on current <code>Locale</code>.
  Additionally, it trims any whitespace from the submitted value. This is useful for among others email address inputs.
@@ -3771,7 +3929,7 @@
  &lt;/h:inputText&gt;
  </pre></td>
                         </tr>
-                        <tr class="rowColor">
+                        <tr class="altColor">
                             <td class="colOne"><b><a href="toUpperCaseConverter.html">toUpperCaseConverter</a></b></td><td class="colLast"><p>
  The <code>omnifaces.ToUpperCaseConverter</code> is intented to convert submitted <code>String</code> values to upper case based on current <code>Locale</code>.
  Additionally, it trims any whitespace from the submitted value. This is useful for among others zip code inputs.
@@ -3795,7 +3953,7 @@
  &lt;/h:inputText&gt;
  </pre></td>
                         </tr>
-                        <tr class="altColor">
+                        <tr class="rowColor">
                             <td class="colOne"><b><a href="tree.html">tree</a></b></td><td class="colLast"><p>
  The <code>&lt;o:tree&gt;</code> allows the developers to have full control over the markup of a tree hierarchy by declaring the appropriate Faces components
  or HTML elements in the markup. The <code>&lt;o:tree&gt;</code> does namely not render any HTML markup by itself.
@@ -3851,14 +4009,14 @@
  The <code>&lt;o:treeInsertChildren&gt;</code> represents the insertion point for the grand children. This is in turn further interpreted as
  <code>&lt;o:treeNode&gt;</code>.</td>
                         </tr>
-                        <tr class="rowColor">
+                        <tr class="altColor">
                             <td class="colOne"><b><a href="treeInsertChildren.html">treeInsertChildren</a></b></td><td class="colLast"><p>
  The <code>&lt;o:treeInsertChildren&gt;</code> is an <code>UIComponent</code> that represents the insertion point for the children of a parent tree node which is
  represented by <code>TreeNodeItem</code>.
  <p>
  This component does not allow any children.</td>
                         </tr>
-                        <tr class="altColor">
+                        <tr class="rowColor">
                             <td class="colOne"><b><a href="treeNode.html">treeNode</a></b></td><td class="colLast"><p>
  The <code>&lt;o:treeNode&gt;</code> is an <code>UIComponent</code> that represents a single tree node within a parent <code>Tree</code> component. Within this
  component, the <code>var</code> attribute of the parent <code>Tree</code> component will expose the tree node. Each of its children is processed by
@@ -3867,7 +4025,7 @@
  The <code>level</code> attribute can be used to specify for which tree node level as obtained by <code>TreeModel#getLevel()</code> this component should render
  the children by <code>TreeNodeItem</code>. The root tree node has level 0.</td>
                         </tr>
-                        <tr class="rowColor">
+                        <tr class="altColor">
                             <td class="colOne"><b><a href="treeNodeItem.html">treeNodeItem</a></b></td><td class="colLast"><p>
  The <code>&lt;o:treeNodeItem&gt;</code> is an <code>UIComponent</code> that represents a single child tree node within a parent <code>TreeNode</code> component. Within
  this component, the <code>var</code> attribute of the parent <code>Tree</code> component will expose the child tree node.
@@ -3875,7 +4033,7 @@
  This component allows a child component of type <code>TreeInsertChildren</code> which indicates the place to insert the children of the current child tree node
  recursively by a <code>TreeNode</code> component associated with the children's level in the same parent <code>Tree</code> component.</td>
                         </tr>
-                        <tr class="altColor">
+                        <tr class="rowColor">
                             <td class="colOne"><b><a href="trimConverter.html">trimConverter</a></b></td><td class="colLast"><p>
  The <code>omnifaces.TrimConverter</code> is intented to trim any whitespace from submitted <code>String</code> values. This keeps the data store free of
  whitespace pollution.
@@ -3908,7 +4066,7 @@
  &lt;/converter&gt;
  </pre></td>
                         </tr>
-                        <tr class="rowColor">
+                        <tr class="altColor">
                             <td class="colOne"><b><a href="url.html">url</a></b></td><td class="colLast"><p>
  The <code>&lt;o:url&gt;</code> is a component which renders the given target URL or Faces view ID as a bookmarkable URL with support for adding additional
  query string parameters to the URL via nested <code>&lt;f:param&gt;</code> and <code>&lt;o:param&gt;</code>, and for exposing it into the request scope by
@@ -3982,7 +4140,7 @@
  &lt;link rel="next" href="#{_linkNext}" /&gt;
  </pre></td>
                         </tr>
-                        <tr class="altColor">
+                        <tr class="rowColor">
                             <td class="colOne"><b><a href="validateAll.html">validateAll</a></b></td><td class="colLast"><p>
  The <code>&lt;o:validateAll&gt;</code> validates if ALL of the given <code>UIInput</code> components have been filled out. One could of course also just put
  <code>required="true"</code> on all of those <code>UIInput</code> components, but sometimes it's desireable to invalidate all of those fields and/or to have just
@@ -3992,7 +4150,7 @@
  <p>
  For general usage instructions, refer <code>ValidateMultipleFields</code> documentation.</td>
                         </tr>
-                        <tr class="rowColor">
+                        <tr class="altColor">
                             <td class="colOne"><b><a href="validateAllOrNone.html">validateAllOrNone</a></b></td><td class="colLast"><p>
  The <code>&lt;o:validateAllOrNone&gt;</code> validates if at least ALL of the given <code>UIInput</code> components have been filled out or that NONE of the given
  <code>UIInput</code> components have been filled out.
@@ -4001,7 +4159,7 @@
  <p>
  For general usage instructions, refer <code>ValidateMultipleFields</code> documentation.</td>
                         </tr>
-                        <tr class="altColor">
+                        <tr class="rowColor">
                             <td class="colOne"><b><a href="validateBean.html">validateBean</a></b></td><td class="colLast"><p>
  The <code>&lt;o:validateBean&gt;</code> allows the developer to control bean validation on a per-<code>UICommand</code> or <code>UIInput</code> component basis, as
  well as validating a given bean at the class level.
@@ -4104,6 +4262,11 @@
  <code>FacesContext#isValidationFailed()</code> in the action method to see if it has failed or not.
 
  <h2>Faces messages</h2>
+ <p>
+ When using <code>&lt;o:validateBean method="validateCopy" /&gt;</code> (which is the default), then a violation of a property is not shown when the
+ associated input component is already invalid by its own conversion or validation. It is only shown once the input component's own validation error is
+ resolved. This also applies when the violation comes from another validation group. Class level violations are not affected, unless their property path
+ refers to the property of such an input component.
  <p>
  By default, the faces message is added with client ID of the parent <code>UIForm</code>.
 
@@ -4224,7 +4387,7 @@
  &lt;o:validateBean messageFormat="Errors encountered: {0}" /&gt;"
  </pre></td>
                         </tr>
-                        <tr class="rowColor">
+                        <tr class="altColor">
                             <td class="colOne"><b><a href="validateEqual.html">validateEqual</a></b></td><td class="colLast"><p>
  The <code>&lt;o:validateEqual&gt;</code> validates if ALL of the given <code>UIInput</code> components have the same value.
  <p>
@@ -4232,7 +4395,7 @@
  <p>
  For general usage instructions, refer <code>ValidateMultipleFields</code> documentation.</td>
                         </tr>
-                        <tr class="altColor">
+                        <tr class="rowColor">
                             <td class="colOne"><b><a href="validateMultiple.html">validateMultiple</a></b></td><td class="colLast"><p>
  The <code>&lt;o:validateMultiple&gt;</code> allows the developer to validate multiple fields by either a custom validator method:
 
@@ -4282,7 +4445,7 @@
  the <code>ValidateMultipleFields</code> implementation who will call this method. You can customize the message by the <code>message</code> attribute of the tag.
  Refer <code>ValidateMultipleFields</code> documentation for general usage instructions.</td>
                         </tr>
-                        <tr class="rowColor">
+                        <tr class="altColor">
                             <td class="colOne"><b><a href="validateOne.html">validateOne</a></b></td><td class="colLast"><p>
  The <code>&lt;o:validateOne&gt;</code> validates if ONLY ONE of the given <code>UIInput</code> components have been filled out.
  <p>
@@ -4290,7 +4453,7 @@
  <p>
  For general usage instructions, refer <code>ValidateMultipleFields</code> documentation.</td>
                         </tr>
-                        <tr class="altColor">
+                        <tr class="rowColor">
                             <td class="colOne"><b><a href="validateOneOrMore.html">validateOneOrMore</a></b></td><td class="colLast"><p>
  The <code>&lt;o:validateOneOrMore&gt;</code> validates if at least ONE of the given <code>UIInput</code> components has been filled out.
  <p>
@@ -4298,7 +4461,7 @@
  <p>
  For general usage instructions, refer <code>ValidateMultipleFields</code> documentation.</td>
                         </tr>
-                        <tr class="rowColor">
+                        <tr class="altColor">
                             <td class="colOne"><b><a href="validateOneOrNone.html">validateOneOrNone</a></b></td><td class="colLast"><p>
  The <code>&lt;o:validateOneOrNone&gt;</code> validates if ONLY ONE of the given <code>UIInput</code> components has been filled out or that NONE of the given
  <code>UIInput</code> components have been filled out.
@@ -4307,7 +4470,7 @@
  <p>
  For general usage instructions, refer <code>ValidateMultipleFields</code> documentation.</td>
                         </tr>
-                        <tr class="altColor">
+                        <tr class="rowColor">
                             <td class="colOne"><b><a href="validateOrder.html">validateOrder</a></b></td><td class="colLast"><p>
  The <code>&lt;o:validateOrder&gt;</code> validates if the values of the given <code>UIInput</code> components as specified in the <code>components</code>
  attribute are in the order as specified by the <code>type</code> attribute which accepts the following values:
@@ -4327,7 +4490,7 @@
  <p>
  For general usage instructions, refer <code>ValidateMultipleFields</code> documentation.</td>
                         </tr>
-                        <tr class="rowColor">
+                        <tr class="altColor">
                             <td class="colOne"><b><a href="validateUnique.html">validateUnique</a></b></td><td class="colLast"><p>
  The <code>&lt;o:validateUnique&gt;</code> validates if ALL of the given <code>UIInput</code> components have an unique value.
  <p>
@@ -4335,7 +4498,7 @@
  <p>
  For general usage instructions, refer <code>ValidateMultipleFields</code> documentation.</td>
                         </tr>
-                        <tr class="altColor">
+                        <tr class="rowColor">
                             <td class="colOne"><b><a href="validateUniqueColumn.html">validateUniqueColumn</a></b></td><td class="colLast"><p>
  The <code>&lt;o:validateUniqueColumn&gt;</code> validates if the given <code>UIInput</code> component in an <code>UIData</code> component has an unique value
  throughout all rows, also those not visible by pagination. This validator works directly on the data model and may therefore not work as expected if the data
@@ -4368,7 +4531,7 @@
  &lt;o:validateUniqueColumn message="Duplicate value!" /&gt;
  </pre></td>
                         </tr>
-                        <tr class="rowColor">
+                        <tr class="altColor">
                             <td class="colOne"><b><a href="validator.html">validator</a></b></td><td class="colLast"><p>
  The <code>&lt;o:validator&gt;</code> is a taghandler that extends the standard <code>&lt;f:validator&gt;</code> tag family with support for deferred value
  expressions in all attributes. In other words, the validator attributes are not evaluated anymore on a per view build time basis, but just on every access
@@ -4405,7 +4568,7 @@
  setter methods specified. In order to get them to work with <code>&lt;o:validator&gt;</code>, the <code>managed=true</code> attribute needs to be removed, so
  that OmniFaces <code>ValidatorManager</code> will automatically manage them.</td>
                         </tr>
-                        <tr class="altColor">
+                        <tr class="rowColor">
                             <td class="colOne"><b><a href="viewAction.html">viewAction</a></b></td><td class="colLast"><p>
  The <code>&lt;o:viewAction&gt;</code> is a component that extends the standard <code>&lt;f:viewAction&gt;</code> and changes the <code>if</code> attribute to
  be evaluated during <code>INVOKE_APPLICATION</code> phase instead of the <code>APPLY_REQUEST_VALUES</code> phase. This allows developers to let the
@@ -4451,9 +4614,22 @@
  &lt;o:viewAction ... message="Please use a valid link from within the site" /&gt;
  </pre>
  <p>
- Note that the message will only be shown when the redirect has actually taken place. The support was added in OmniFaces 3.2.</td>
+ Note that the message will only be shown when the redirect has actually taken place. The support was added in OmniFaces 3.2.
+
+ <h2>Value expression as action</h2>
+ <p>
+ The <code>action</code> attribute also accepts a property of an object which evaluates to the outcome, such as a resource bundle key or a bean property, in
+ the form of <code>#{base.property}</code> or <code>#{base['key']}</code>.
+
+ <pre>
+ &lt;o:viewAction action="#{outcomes.home}" if="#{bean.property eq null}" /&gt;
+ </pre>
+ <p>
+ An action method always takes precedence. The expression is only evaluated as a value when there is no such method. When the property, bundle key or map key
+ does not exist either, then a <code>MethodNotFoundException</code> is thrown. This is specific to <code>&lt;o:viewAction&gt;</code>. The standard
+ <code>&lt;f:viewAction&gt;</code> and the command components only accept an action method or a literal outcome. The support was added in OmniFaces 5.6.</td>
                         </tr>
-                        <tr class="rowColor">
+                        <tr class="altColor">
                             <td class="colOne"><b><a href="viewParam.html">viewParam</a></b></td><td class="colLast"><p>
  The <code>&lt;o:viewParam&gt;</code> is a component that extends the standard <code>&lt;f:viewParam&gt;</code> and provides a stateless mode of operation and
  fixes the issue wherein null model values are converted to empty string parameters in query string (e.g. when <code>includeViewParams=true</code>) and the
@@ -4508,7 +4684,7 @@
  &lt;o:viewParam name="foo" value="#{bean.foo}" /&gt;
  </pre></td>
                         </tr>
-                        <tr class="altColor">
+                        <tr class="rowColor">
                             <td class="colOne"><b><a href="viewParamValidationFailed.html">viewParamValidationFailed</a></b></td><td class="colLast"><p>
  <code>&lt;o:viewParamValidationFailed&gt;</code> allows the developer to handle a view parameter validation failure with either a redirect or an HTTP error
  status, optionally with respectively a flash message or HTTP error message. This tag can be placed inside <code>&lt;f:metadata&gt;</code> or

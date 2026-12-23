@@ -1,0 +1,263 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html lang="en" xmlns:vdldoc="http://vdldoc.omnifaces.org" xmlns:fo="http://www.w3.org/1999/XSL/Format" xmlns:jakartaee="https://jakarta.ee/xml/ns/jakartaee">
+    <head>
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+        <title>sitemapUrl (OmniFaces 5.6 VDL Documentation)
+            </title>
+        <meta name="keywords" content="$title">
+        <link rel="stylesheet" type="text/css" title="Style" href="../stylesheet.css">
+    </head>
+    <body>
+        <noscript>
+            <div>JavaScript is disabled on your browser.</div>
+        </noscript>
+        <div class="topNav">
+            <a name="navbar_top"></a><a href="#skip-navbar_top" title="Skip navigation links"></a><a name="navbar_top_firstrow"></a>
+            <ul class="navList" title="Navigation">
+                <li>
+                    <a href="../overview-summary.html">Overview</a>
+                </li>
+                <li>
+                    <a href="tld-summary.html">Library</a>
+                </li>
+                <li class="navBarCell1Rev">Tag</li>
+                <li>
+                    <a href="../help-doc.html">Help</a>
+                </li>
+            </ul>
+        </div>
+        <div class="subNav">
+            <ul class="navList">
+                <li>
+                    <a target="_top" href="../index.html?o/sitemapUrl.html">
+                                    Frames
+                                </a>
+                </li>
+                <li>
+                    <a target="_top" href="sitemapUrl.html">
+                                    No Frames
+                                </a>
+                </li>
+            </ul>
+            <ul class="navList" id="alltags_navbar_top">
+                <li>
+                    <a href="../alltags-noframe.html">All Tags</a>
+                </li>
+            </ul>
+            <div>
+                <script type="text/javascript">
+                                document.getElementById("alltags_navbar_top").style.display = (window == top) ? "block" : "none";
+                            </script>
+            </div>
+            <a name="skip-navbar_top"></a>
+        </div>
+        <div class="header">
+            <h1 title="Library" class="title">o</h1>
+            <h2 class="title">
+                            Tag
+                            sitemapUrl</h2>
+        </div>
+        <div class="contentContainer">
+            <div class="description">
+                <ul class="blockList">
+                    <li class="blockList">
+                        <dl>
+                            <dt>Description:</dt>
+                            <dd>
+                                <div class="block"><p>
+ The <code>&lt;o:sitemapUrl&gt;</code> is a component which renders the given target URL or Faces view ID as a sitemap URL with support for adding additional
+ query string parameters to the URL via nested <code>&lt;f:param&gt;</code> and <code>&lt;o:param&gt;</code>.
+ <p>
+ This component is largely based off the <code>Url</code> component behind <code>&lt;o:url&gt;</code>, but then tailored specifically for usage in
+ <code>sitemap.xml</code> file. The <code>ViewResourceHandler</code> must be registered in <code>faces-config.xml</code> in order to get Faces components to run in
+ <code>/sitemap.xml</code>.
+
+ <h2>Values</h2>
+ <p>
+ You can supply the sitemap URL via either the <code>value</code> attribute or the <code>viewId</code> attribute. When both are specified, the
+ <code>value</code> attribute takes precedence and the <code>viewId</code> attribute is ignored.
+
+ <h2>Domain</h2>
+ <p>
+ When the target URL is specified as <code>viewId</code>, then the domain of the target URL defaults to the current domain. It is possible to provide a full
+ qualified domain name (FQDN) via the <code>domain</code> attribute which the URL is to be prefixed with. This can be useful if a canonical page shall point
+ to a different domain or a specific subdomain.
+ <p>
+ Valid formats and values for <code>domain</code> attribute are:
+ <ul>
+ <li><code>&lt;o:sitemapUrl ... domain="https://example.com" /&gt;</code></li>
+ <li><code>&lt;o:sitemapUrl ... domain="//example.com" /&gt;</code></li>
+ <li><code>&lt;o:sitemapUrl ... domain="example.com" /&gt;</code></li>
+ <li><code>&lt;o:sitemapUrl ... domain="/" /&gt;</code></li>
+ <li><code>&lt;o:sitemapUrl ... domain="//" /&gt;</code></li>
+ </ul>
+ <p>
+ The <code>domain</code> value will be validated by <code>URL</code> and throw an illegal argument exception when invalid. If the domain equals <code>/</code>,
+ then the URL becomes domain-relative. If the domain equals or starts with <code>//</code>, or does not contain any scheme, then the URL becomes
+ scheme-relative. If the <code>value</code> attribute is specified, then the <code>domain</code> attribute is ignored.
+
+ <h2>Request parameters</h2>
+ <p>
+ You can add query string parameters to the URL via nested <code>&lt;f:param&gt;</code> and <code>&lt;o:param&gt;</code>. To conditionally add or override,
+ use the <code>disabled</code> attribute of <code>&lt;f|o:param&gt;</code>.
+
+ <h2>Usage</h2>
+ <p>
+ Usage example of <code>/sitemap.xml</code> as a Faces view:
+
+ <pre>
+ &lt;?xml version="1.0" encoding="UTF-8"?&gt;
+ &lt;urlset
+     xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+     xmlns:ui="jakarta.faces.facelets"
+     xmlns:o="omnifaces"
+ &gt;
+     &lt;ui:repeat value="#{sitemapBean.products}" var="product"&gt;
+         &lt;o:sitemapUrl viewId="/product.xhtml" lastModified="#{product.lastModified}" changeFrequency="weekly" priority="1.0"&gt;
+             &lt;o:param name="id" value="#{product}" converter="productConverter" /&gt;
+         &lt;/o:sitemapUrl&gt;
+     &lt;/ui:repeat&gt;
+ &lt;/urlset&gt;
+ </pre></div>
+                            </dd>
+                        </dl>
+                    </li>
+                </ul>
+            </div>
+            <div class="summary">
+                <table class="overviewSummary" border="0" cellpadding="3" cellspacing="0" summary="Component summary table, listing component information">
+                    <caption>
+                        <span>Component Information</span><span class="tabEnd">&nbsp;</span>
+                    </caption>
+                    <thead>
+                        <tr>
+                            <th class="colFirst" scope="col">Info</th><th class="colLast" scope="col">Value</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="rowColor">
+                            <td class="colFirst">Component Type</td><td class="colLast"><code>org.omnifaces.component.output.SitemapUrl</code></td>
+                        </tr>
+                        <tr class="altColor">
+                            <td class="colFirst">Handler Class</td><td class="colLast"><i>None</i></td>
+                        </tr>
+                        <tr class="rowColor">
+                            <td class="colFirst">Renderer Type</td><td class="colLast"><i>None</i></td>
+                        </tr>
+                        <tr class="altColor">
+                            <td class="colFirst">Description</td><td class="colLast"><i>None</i></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="summary">
+                <table class="overviewSummary" border="0" cellpadding="3" cellspacing="0" summary="Attribute summary table, listing attribute information">
+                    <caption>
+                        <span>Attributes</span><span class="tabEnd">&nbsp;</span>
+                    </caption>
+                    <thead>
+                        <tr>
+                            <th class="colFirst">Name</th><th class="colOne">Required</th><th class="colOne">Type</th><th class="colLast">Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr id="binding" class="rowColor">
+                            <td class="colFirst"><a href="#binding"><code>binding</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
+                                <br>
+                                (<i>must evaluate to </i><code>jakarta.faces.component.UIComponent</code>)
+                    </td><td class="colLast">The ValueExpression linking this component to a property in a backing bean.</td>
+                        </tr>
+                        <tr id="changeFrequency" class="altColor">
+                            <td class="colFirst"><a href="#changeFrequency"><code>changeFrequency</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
+                                <br>
+                                (<i>must evaluate to </i><code>org.omnifaces.component.output.SitemapUrl.ChangeFrequency</code>)
+                    </td><td class="colLast">The value of the "changefreq" element of the sitemap URL.</td>
+                        </tr>
+                        <tr id="domain" class="rowColor">
+                            <td class="colFirst"><a href="#domain"><code>domain</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
+                                <br>
+                                (<i>must evaluate to </i><code>java.lang.String</code>)
+                    </td><td class="colLast">The domain of the "loc" element of the sitemap URL. Note: this is ignored when <code>#getValue()</code> is specified.</td>
+                        </tr>
+                        <tr id="id" class="altColor">
+                            <td class="colFirst"><a href="#id"><code>id</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
+                                <br>
+                                (<i>must evaluate to </i><code>java.lang.String</code>)
+                    </td><td class="colLast">The component identifier for this component. This value must be unique within the closest parent component that is a naming container.</td>
+                        </tr>
+                        <tr id="lastModified" class="rowColor">
+                            <td class="colFirst"><a href="#lastModified"><code>lastModified</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
+                                <br>
+                                (<i>must evaluate to </i><code>java.time.temporal.Temporal</code>)
+                    </td><td class="colLast">The value of the "lastmod" element of the sitemap URL.</td>
+                        </tr>
+                        <tr id="priority" class="altColor">
+                            <td class="colFirst"><a href="#priority"><code>priority</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
+                                <br>
+                                (<i>must evaluate to </i><code>java.math.BigDecimal</code>)
+                    </td><td class="colLast">The value of the "priority" element of the sitemap URL.</td>
+                        </tr>
+                        <tr id="rendered" class="rowColor">
+                            <td class="colFirst"><a href="#rendered"><code>rendered</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
+                                <br>
+                                (<i>must evaluate to </i><code>boolean</code>)
+                    </td><td class="colLast">Flag indicating whether or not this component should be rendered (during Render Response Phase), or processed on any subsequent form submit. The default value for this property is true.</td>
+                        </tr>
+                        <tr id="value" class="altColor">
+                            <td class="colFirst"><a href="#value"><code>value</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
+                                <br>
+                                (<i>must evaluate to </i><code>java.lang.String</code>)
+                    </td><td class="colLast">The value of the "loc" element of the sitemap URL. Note: when specified, then <code>#getViewId()</code> and <code>#getDomain()</code> are ignored.</td>
+                        </tr>
+                        <tr id="viewId" class="rowColor">
+                            <td class="colFirst"><a href="#viewId"><code>viewId</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
+                                <br>
+                                (<i>must evaluate to </i><code>java.lang.String</code>)
+                    </td><td class="colLast">The view ID to create the URI part of the "loc" element of the sitemap URL for. Note: this is ignored when <code>#getValue()</code> is specified.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="bottomNav">
+            <a name="navbar_bottom"></a><a href="#skip-navbar_bottom" title="Skip navigation links"></a><a name="navbar_bottom_firstrow"></a>
+            <ul class="navList" title="Navigation">
+                <li>
+                    <a href="../overview-summary.html">Overview</a>
+                </li>
+                <li>
+                    <a href="tld-summary.html">Library</a>
+                </li>
+                <li class="navBarCell1Rev">Tag</li>
+                <li>
+                    <a href="../help-doc.html">Help</a>
+                </li>
+            </ul>
+        </div>
+        <div class="subNav">
+            <ul class="navList">
+                <li>
+                    <a target="_bottom" href="../index.html?o/sitemapUrl.html">
+                                    Frames
+                                </a>
+                </li>
+                <li>
+                    <a target="_bottom" href="sitemapUrl.html">
+                                    No Frames
+                                </a>
+                </li>
+            </ul>
+            <ul class="navList" id="alltags_navbar_bottom">
+                <li>
+                    <a href="../alltags-noframe.html">All Tags</a>
+                </li>
+            </ul>
+            <script type="text/javascript">
+                            document.getElementById("alltags_navbar_bottom").style.display = (window == top) ? "block" : "none";
+                        </script><a name="skip-navbar_bottom"></a>
+        </div>
+        <p class="about">
+            Output generated by <a href="http://vdldoc.omnifaces.org" target="_blank">Vdldoc</a> View Declaration Language Documentation Generator.
+        </p>
+    </body>
+</html>

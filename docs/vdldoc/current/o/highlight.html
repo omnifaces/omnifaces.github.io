@@ -2,7 +2,7 @@
 <html lang="en" xmlns:vdldoc="http://vdldoc.omnifaces.org" xmlns:fo="http://www.w3.org/1999/XSL/Format" xmlns:jakartaee="https://jakarta.ee/xml/ns/jakartaee">
     <head>
         <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
-        <title>highlight (OmniFaces 5.5.9 VDL Documentation)
+        <title>highlight (OmniFaces 5.6 VDL Documentation)
             </title>
         <meta name="keywords" content="$title">
         <link rel="stylesheet" type="text/css" title="Style" href="../stylesheet.css">
@@ -66,8 +66,9 @@
                             <dd>
                                 <div class="block"><p>
  The <code>&lt;o:highlight&gt;</code> is a helper component which highlights all invalid <code>UIInput</code> components and the associated labels by adding an
- error style class to them. Additionally, it by default focuses the first invalid <code>UIInput</code> component. The <code>&lt;o:highlight /&gt;</code> component
- can be placed anywhere in the view, as long as there's only one of it. Preferably put it somewhere in the master template for forms.
+ error style class to them. Additionally, it by default focuses the first invalid <code>UIInput</code> component. It can also highlight all changed inputs. The
+ <code>&lt;o:highlight /&gt;</code> component can be placed anywhere in the view, as long as there's only one of it. Preferably put it somewhere in the master
+ template for forms.
 
  <pre>
  &lt;h:form&gt;
@@ -77,6 +78,8 @@
  &lt;/h:form&gt;
  &lt;o:highlight /&gt;
  </pre>
+
+ <h2>Invalid inputs</h2>
  <p>
  The default error style class name is <code>error</code>. You need to specify a CSS style associated with the class yourself. For example,
 
@@ -89,19 +92,55 @@
  }
  </pre>
  <p>
- You can override the default error style class by the <code>styleClass</code> attribute:
+ You can override the default error style class by the <code>errorClass</code> attribute. It accepts multiple space separated style classes, as does the
+ <code>changedClass</code> attribute.
 
  <pre>
- &lt;o:highlight styleClass="invalid" /&gt;
+ &lt;o:highlight errorClass="invalid" /&gt;
  </pre>
  <p>
  You can disable the default focus on the first invalid input element setting the <code>focus</code> attribute.
 
  <pre>
- &lt;o:highlight styleClass="invalid" focus="false" /&gt;
+ &lt;o:highlight errorClass="invalid" focus="false" /&gt;
  </pre>
  <p>
- Since version 2.5, the error style class will be removed from the input element and its associated label when the enduser starts using the input element.</div>
+ Since version 2.5, the error style class will be removed from the input element and its associated label when the enduser starts using the input element.
+
+ <h2>Changed inputs</h2>
+ <p>
+ Since version 5.6, you can also highlight all inputs whose value has been changed by the enduser, by specifying the <code>changedClass</code> attribute.
+ There is no default changed style class; when the attribute is absent, then changed inputs are not highlighted.
+
+ <pre>
+ &lt;o:highlight changedClass="changed" /&gt;
+ </pre>
+ <p>
+ You need to specify a CSS style associated with the class yourself. For example,
+
+ <pre>
+ .changed:not(label) {
+     outline: 2px solid #f90;
+ }
+ </pre>
+ <p>
+ Note that the theme of a component library can override it while the input has focus. If the highlight must stay visible during focus, then use a more
+ specific selector, for example with the ID of the form.
+
+ <pre>
+ #form .changed:not(label) {
+     outline: 2px solid #f90;
+ }
+ </pre>
+ <p>
+ The changed style class will be added to the input element and its associated label when the value differs from the initial value, and it will be removed
+ when the enduser changes the value back to the initial value. The initial value is the value during page load. It is retained when the input element is
+ updated by an ajax request which is fired by an input component, such as <code>&lt;h:inputText&gt;&lt;f:ajax render="@this" /&gt;&lt;/h:inputText&gt;</code>.
+ <p>
+ When an ajax request is fired by any other component, such as a command button, and there is no validation error, then the submitted values of all executed
+ inputs and the current values of all updated inputs become the new initial values. An immediate command button does not process the inputs, so then only the
+ updated inputs get a new initial value. Note that a non-ajax submit always loads a new page and thus also sets new initial values, also when there is a
+ validation error.</div>
                             </dd>
                         </dl>
                     </li>
@@ -150,6 +189,18 @@
                                 (<i>must evaluate to </i><code>jakarta.faces.component.UIComponent</code>)
                     </td><td class="colLast">The ValueExpression linking this component to a property in a backing bean.</td>
                         </tr>
+                        <tr id="changedClass" class="altColor">
+                            <td class="colFirst"><a href="#changedClass"><code>changedClass</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
+                                <br>
+                                (<i>must evaluate to </i><code>java.lang.String</code>)
+                    </td><td class="colLast">The changed style class which is to be applied on changed inputs. When it is not set, then changed inputs are not highlighted.</td>
+                        </tr>
+                        <tr id="errorClass" class="rowColor">
+                            <td class="colFirst"><a href="#errorClass"><code>errorClass</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
+                                <br>
+                                (<i>must evaluate to </i><code>java.lang.String</code>)
+                    </td><td class="colLast">The error style class which is to be applied on invalid inputs. Defaults to <code>"error"</code>.</td>
+                        </tr>
                         <tr id="focus" class="altColor">
                             <td class="colFirst"><a href="#focus"><code>focus</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
@@ -172,7 +223,7 @@
                             <td class="colFirst"><a href="#styleClass"><code>styleClass</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
-                    </td><td class="colLast">The error style class which is to be applied on invalid inputs. Defaults to <code>"error"</code>.</td>
+                    </td><td class="colLast">The error style class which is to be applied on invalid inputs. Defaults to <code>"error"</code>. This is ignored when <code>errorClass</code> is set.</td>
                         </tr>
                     </tbody>
                 </table>

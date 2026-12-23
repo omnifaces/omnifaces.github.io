@@ -1,0 +1,321 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html lang="en" xmlns:vdldoc="http://vdldoc.omnifaces.org" xmlns:fo="http://www.w3.org/1999/XSL/Format" xmlns:jakartaee="https://jakarta.ee/xml/ns/jakartaee">
+    <head>
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+        <title>hashParam (OmniFaces 5.6 VDL Documentation)
+            </title>
+        <meta name="keywords" content="$title">
+        <link rel="stylesheet" type="text/css" title="Style" href="../stylesheet.css">
+    </head>
+    <body>
+        <noscript>
+            <div>JavaScript is disabled on your browser.</div>
+        </noscript>
+        <div class="topNav">
+            <a name="navbar_top"></a><a href="#skip-navbar_top" title="Skip navigation links"></a><a name="navbar_top_firstrow"></a>
+            <ul class="navList" title="Navigation">
+                <li>
+                    <a href="../overview-summary.html">Overview</a>
+                </li>
+                <li>
+                    <a href="tld-summary.html">Library</a>
+                </li>
+                <li class="navBarCell1Rev">Tag</li>
+                <li>
+                    <a href="../help-doc.html">Help</a>
+                </li>
+            </ul>
+        </div>
+        <div class="subNav">
+            <ul class="navList">
+                <li>
+                    <a target="_top" href="../index.html?o/hashParam.html">
+                                    Frames
+                                </a>
+                </li>
+                <li>
+                    <a target="_top" href="hashParam.html">
+                                    No Frames
+                                </a>
+                </li>
+            </ul>
+            <ul class="navList" id="alltags_navbar_top">
+                <li>
+                    <a href="../alltags-noframe.html">All Tags</a>
+                </li>
+            </ul>
+            <div>
+                <script type="text/javascript">
+                                document.getElementById("alltags_navbar_top").style.display = (window == top) ? "block" : "none";
+                            </script>
+            </div>
+            <a name="skip-navbar_top"></a>
+        </div>
+        <div class="header">
+            <h1 title="Library" class="title">o</h1>
+            <h2 class="title">
+                            Tag
+                            hashParam</h2>
+        </div>
+        <div class="contentContainer">
+            <div class="description">
+                <ul class="blockList">
+                    <li class="blockList">
+                        <dl>
+                            <dt>Description:</dt>
+                            <dd>
+                                <div class="block"><p>
+ The <code>&lt;o:hashParam&gt;</code> is a component that extends the standard <code>&lt;f:viewParam&gt;</code> with support for setting hash query parameter
+ values in bean and automatically reflecting updated model values in hash query string.
+ <p>
+ The "hash query string" is the part in URL after the <code>#</code> which could be formatted in the same format as a regular request query string (the part
+ in URL after the <code>?</code>). An example:
+
+ <pre>
+ https://example.com/page.xhtml#foo=baz&amp;bar=kaz
+ </pre>
+ <p>
+ This specific part of the URL (also called hash fragment identifier) is by default not sent to the server. This component will on page load and on every
+ <code>window.onhashchange</code> event send it anyway so that the Faces model gets updated, and on every Faces ajax request update the hash query string in
+ client side when the Faces model value has changed.
+
+ <h2>Usage</h2>
+ <p>
+ It's very similar to the <code>&lt;o:viewParam&gt;</code>.
+
+ <pre>
+ &lt;f:metadata&gt;
+     &lt;o:hashParam name="foo" value="#{bean.foo}" /&gt;
+     &lt;o:hashParam name="bar" value="#{bean.bar}" /&gt;
+ &lt;/f:metadata&gt;
+ </pre>
+ <p>
+ You can use the <code>render</code> attribute to declare which components should be updated when a hash parameter value is present.
+
+ <pre>
+ &lt;f:metadata&gt;
+     &lt;o:hashParam name="foo" value="#{bean.foo}" render="fooResult" /&gt;
+     &lt;o:hashParam name="bar" value="#{bean.bar}" /&gt;
+ &lt;/f:metadata&gt;
+ ...
+ &lt;h:body&gt;
+     ...
+     &lt;h:panelGroup id="fooResult"&gt;
+         ...
+     &lt;/h:panelGroup&gt;
+     ...
+ &lt;/h:body&gt;
+ </pre>
+ <p>
+ In case you need to invoke a bean method before rendering, e.g. to preload the rendered contents based on new hash param values, then you can observe the
+ <code>HashChangeEvent</code>. See the "Events" section for an usage example.
+ <p>
+ You can use the <code>default</code> attribute to declare a non-null value which should be interpreted as the default value. In other words, when the current
+ model value matches the default value, then the hash parameter will be removed.
+
+ <pre>
+ &lt;f:metadata&gt;
+     &lt;o:hashParam name="foo" value="#{bean.foo}" /&gt;
+     &lt;o:hashParam name="bar" value="#{bean.bar}" default="kaz" /&gt;
+ &lt;/f:metadata&gt;
+ </pre>
+ <p>
+ When <code>#{bean.foo}</code> is <code>"baz"</code> and <code>#{bean.bar}</code> is <code>"kaz"</code> or empty, then the reflected hash query string will
+ become <code>https://example.com/page.xhtml#foo=baz</code>. If <code>#{bean.bar}</code> is any other value, then it will appear in the hash query string.
+ <p>
+ Note that as it extends from the standard <code>&lt;f:viewParam&gt;</code>, its built-in conversion and validation functionality is also supported on this
+ component.
+
+ <h2>Events</h2>
+ <p>
+ When the hash query string is changed by the client side, e.g. by following a <code>#foo=baz&amp;bar=kaz</code> link, or by manually manipulating the URL,
+ then a CDI <code>HashChangeEvent</code> will be fired which can be observed in any CDI managed bean as below:
+
+ <pre>
+
+ public void onHashChange(&#64;Observes HashChangeEvent event) {
+     String oldHashString = event.getOldValue();
+     String newHashString = event.getNewValue();
+     // ...
+ }
+ </pre>
+ <p>
+ This is useful in case you want to preload the model for whatever is rendered by <code>&lt;o:hashParam render&gt;</code>.</div>
+                            </dd>
+                        </dl>
+                    </li>
+                </ul>
+            </div>
+            <div class="summary">
+                <table class="overviewSummary" border="0" cellpadding="3" cellspacing="0" summary="Component summary table, listing component information">
+                    <caption>
+                        <span>Component Information</span><span class="tabEnd">&nbsp;</span>
+                    </caption>
+                    <thead>
+                        <tr>
+                            <th class="colFirst" scope="col">Info</th><th class="colLast" scope="col">Value</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="rowColor">
+                            <td class="colFirst">Component Type</td><td class="colLast"><code>org.omnifaces.component.input.HashParam</code></td>
+                        </tr>
+                        <tr class="altColor">
+                            <td class="colFirst">Handler Class</td><td class="colLast"><i>None</i></td>
+                        </tr>
+                        <tr class="rowColor">
+                            <td class="colFirst">Renderer Type</td><td class="colLast"><i>None</i></td>
+                        </tr>
+                        <tr class="altColor">
+                            <td class="colFirst">Description</td><td class="colLast"><i>None</i></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="summary">
+                <table class="overviewSummary" border="0" cellpadding="3" cellspacing="0" summary="Attribute summary table, listing attribute information">
+                    <caption>
+                        <span>Attributes</span><span class="tabEnd">&nbsp;</span>
+                    </caption>
+                    <thead>
+                        <tr>
+                            <th class="colFirst">Name</th><th class="colOne">Required</th><th class="colOne">Type</th><th class="colLast">Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr id="binding" class="rowColor">
+                            <td class="colFirst"><a href="#binding"><code>binding</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
+                                <br>
+                                (<i>must evaluate to </i><code>jakarta.faces.component.UIComponent</code>)
+                    </td><td class="colLast">The ValueExpression linking this component to a property in a backing bean.</td>
+                        </tr>
+                        <tr id="converter" class="altColor">
+                            <td class="colFirst"><a href="#converter"><code>converter</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
+                                <br>
+                                (<i>must evaluate to </i><code>jakarta.faces.convert.Converter</code>)
+                    </td><td class="colLast"><i>No Description</i></td>
+                        </tr>
+                        <tr id="converterMessage" class="rowColor">
+                            <td class="colFirst"><a href="#converterMessage"><code>converterMessage</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
+                                <br>
+                                (<i>must evaluate to </i><code>java.lang.String</code>)
+                    </td><td class="colLast"><i>No Description</i></td>
+                        </tr>
+                        <tr id="default" class="altColor">
+                            <td class="colFirst"><a href="#default"><code>default</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
+                                <br>
+                                (<i>must evaluate to </i><code>java.lang.String</code>)
+                    </td><td class="colLast">The default value in case the actual hash parameter is <code>null</code> or empty.</td>
+                        </tr>
+                        <tr id="id" class="rowColor">
+                            <td class="colFirst"><a href="#id"><code>id</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
+                                <br>
+                                (<i>must evaluate to </i><code>java.lang.String</code>)
+                    </td><td class="colLast">The component identifier for this component. This value must be unique within the closest parent component that is a naming container.</td>
+                        </tr>
+                        <tr id="immediate" class="altColor">
+                            <td class="colFirst"><a href="#immediate"><code>immediate</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
+                                <br>
+                                (<i>must evaluate to </i><code>boolean</code>)
+                    </td><td class="colLast"><i>No Description</i></td>
+                        </tr>
+                        <tr id="name" class="rowColor">
+                            <td class="colFirst"><a href="#name"><code>name</code></a></td><td class="colOne"><code>true</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
+                                <br>
+                                (<i>must evaluate to </i><code>java.lang.String</code>)
+                    </td><td class="colLast">The name of the request parameter from which the value for this component is retrieved on an initial request or to override the stored value on a postback.</td>
+                        </tr>
+                        <tr id="render" class="altColor">
+                            <td class="colFirst"><a href="#render"><code>render</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
+                                <br>
+                                (<i>must evaluate to </i><code>java.lang.String</code>)
+                    </td><td class="colLast">A space separated string of client IDs to update on ajax response.</td>
+                        </tr>
+                        <tr id="rendered" class="rowColor">
+                            <td class="colFirst"><a href="#rendered"><code>rendered</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
+                                <br>
+                                (<i>must evaluate to </i><code>boolean</code>)
+                    </td><td class="colLast">Flag indicating whether or not this component should be rendered (during Render Response Phase), or processed on any subsequent form submit. The default value for this property is true.</td>
+                        </tr>
+                        <tr id="required" class="altColor">
+                            <td class="colFirst"><a href="#required"><code>required</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
+                                <br>
+                                (<i>must evaluate to </i><code>boolean</code>)
+                    </td><td class="colLast"><i>No Description</i></td>
+                        </tr>
+                        <tr id="requiredMessage" class="rowColor">
+                            <td class="colFirst"><a href="#requiredMessage"><code>requiredMessage</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
+                                <br>
+                                (<i>must evaluate to </i><code>java.lang.String</code>)
+                    </td><td class="colLast"><i>No Description</i></td>
+                        </tr>
+                        <tr id="validator" class="altColor">
+                            <td class="colFirst"><a href="#validator"><code>validator</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.MethodExpression</code>
+                                <br>
+                                (<i>signature must match </i><code>void validate(jakarta.faces.context.FacesContext, jakarta.faces.component.UIComponent, java.lang.Object)</code>)
+                    </td><td class="colLast">MethodExpression representing a validator method that will be called during Process Validations to perform correctness checks on the value of this component. The expression must evaluate to a public method that takes FacesContext, UIComponent, and Object parameters, with a return type of void.</td>
+                        </tr>
+                        <tr id="validatorMessage" class="rowColor">
+                            <td class="colFirst"><a href="#validatorMessage"><code>validatorMessage</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
+                                <br>
+                                (<i>must evaluate to </i><code>java.lang.String</code>)
+                    </td><td class="colLast"><i>No Description</i></td>
+                        </tr>
+                        <tr id="value" class="altColor">
+                            <td class="colFirst"><a href="#value"><code>value</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
+                                <br>
+                                (<i>must evaluate to </i><code>java.lang.Object</code>)
+                    </td><td class="colLast"><i>No Description</i></td>
+                        </tr>
+                        <tr id="valueChangeListener" class="rowColor">
+                            <td class="colFirst"><a href="#valueChangeListener"><code>valueChangeListener</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.MethodExpression</code>
+                                <br>
+                                (<i>signature must match </i><code>void valueChange(jakarta.faces.event.ValueChangeEvent)</code>)
+                    </td><td class="colLast">MethodExpression representing a value change listener method that will be notified when a new value has been set for this input component. The expression must evaluate to a public method that takes a ValueChangeEvent parameter, with a return type of void, or to a public method that takes no arguments with a return type of void.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="bottomNav">
+            <a name="navbar_bottom"></a><a href="#skip-navbar_bottom" title="Skip navigation links"></a><a name="navbar_bottom_firstrow"></a>
+            <ul class="navList" title="Navigation">
+                <li>
+                    <a href="../overview-summary.html">Overview</a>
+                </li>
+                <li>
+                    <a href="tld-summary.html">Library</a>
+                </li>
+                <li class="navBarCell1Rev">Tag</li>
+                <li>
+                    <a href="../help-doc.html">Help</a>
+                </li>
+            </ul>
+        </div>
+        <div class="subNav">
+            <ul class="navList">
+                <li>
+                    <a target="_bottom" href="../index.html?o/hashParam.html">
+                                    Frames
+                                </a>
+                </li>
+                <li>
+                    <a target="_bottom" href="hashParam.html">
+                                    No Frames
+                                </a>
+                </li>
+            </ul>
+            <ul class="navList" id="alltags_navbar_bottom">
+                <li>
+                    <a href="../alltags-noframe.html">All Tags</a>
+                </li>
+            </ul>
+            <script type="text/javascript">
+                            document.getElementById("alltags_navbar_bottom").style.display = (window == top) ? "block" : "none";
+                        </script><a name="skip-navbar_bottom"></a>
+        </div>
+        <p class="about">
+            Output generated by <a href="http://vdldoc.omnifaces.org" target="_blank">Vdldoc</a> View Declaration Language Documentation Generator.
+        </p>
+    </body>
+</html>

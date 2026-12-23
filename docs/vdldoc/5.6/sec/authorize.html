@@ -1,0 +1,227 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html lang="en" xmlns:vdldoc="http://vdldoc.omnifaces.org" xmlns:fo="http://www.w3.org/1999/XSL/Format" xmlns:jakartaee="https://jakarta.ee/xml/ns/jakartaee">
+    <head>
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+        <title>authorize (OmniFaces 5.6 VDL Documentation)
+            </title>
+        <meta name="keywords" content="$title">
+        <link rel="stylesheet" type="text/css" title="Style" href="../stylesheet.css">
+    </head>
+    <body>
+        <noscript>
+            <div>JavaScript is disabled on your browser.</div>
+        </noscript>
+        <div class="topNav">
+            <a name="navbar_top"></a><a href="#skip-navbar_top" title="Skip navigation links"></a><a name="navbar_top_firstrow"></a>
+            <ul class="navList" title="Navigation">
+                <li>
+                    <a href="../overview-summary.html">Overview</a>
+                </li>
+                <li>
+                    <a href="tld-summary.html">Library</a>
+                </li>
+                <li class="navBarCell1Rev">Tag</li>
+                <li>
+                    <a href="../help-doc.html">Help</a>
+                </li>
+            </ul>
+        </div>
+        <div class="subNav">
+            <ul class="navList">
+                <li>
+                    <a target="_top" href="../index.html?sec/authorize.html">
+                                    Frames
+                                </a>
+                </li>
+                <li>
+                    <a target="_top" href="authorize.html">
+                                    No Frames
+                                </a>
+                </li>
+            </ul>
+            <ul class="navList" id="alltags_navbar_top">
+                <li>
+                    <a href="../alltags-noframe.html">All Tags</a>
+                </li>
+            </ul>
+            <div>
+                <script type="text/javascript">
+                                document.getElementById("alltags_navbar_top").style.display = (window == top) ? "block" : "none";
+                            </script>
+            </div>
+            <a name="skip-navbar_top"></a>
+        </div>
+        <div class="header">
+            <h1 title="Library" class="title">sec</h1>
+            <h2 class="title">
+                            Tag
+                            authorize</h2>
+        </div>
+        <div class="contentContainer">
+            <div class="description">
+                <ul class="blockList">
+                    <li class="blockList">
+                        <dl>
+                            <dt>Description:</dt>
+                            <dd>
+                                <div class="block"><p>
+ The <code>&lt;sec:authorize&gt;</code> tag conditionally renders its content based on role-based access control using <code>SecurityContext</code>. It provides
+ three mutually exclusive ways to check user roles: single role check, any-of-roles check, or all-of-roles check.
+
+
+ <h2 id="usage"><a href="#usage">Usage</a></h2>
+ <p>
+ To use the security taglib, declare the <code>omnifaces.security</code> namespace in your Facelets view:
+
+ <pre>
+ &lt;html xmlns:sec="omnifaces.security"&gt;
+ </pre>
+ <p>
+ The <code>&lt;sec:authorize&gt;</code> tag requires exactly one of the following attributes: <strong><code>role</code></strong>,
+ <strong><code>anyRole</code></strong>, or <strong><code>allRoles</code></strong>.
+
+
+ <h2 id="single-role"><a href="#single-role">Single role check</a></h2>
+ <p>
+ Use the <strong><code>role</code></strong> attribute to check if the user has a specific role. The content will only be rendered if the user has the
+ specified role.
+
+ <pre>
+ &lt;sec:authorize role="ADMIN"&gt;
+     &lt;h:link value="Admin Panel" outcome="/admin" /&gt;
+ &lt;/sec:authorize&gt;
+ </pre>
+
+
+ <h2 id="any-role"><a href="#any-role">Any-of-roles check</a></h2>
+ <p>
+ Use the <strong><code>anyRole</code></strong> attribute with comma-separated role names to check if the user has at least one of the specified roles. The
+ content will be rendered if the user has <em>any</em> of the roles.
+
+ <pre>
+ &lt;sec:authorize anyRole="ADMIN, MODERATOR, EDITOR"&gt;
+     &lt;h:link value="Content Management" outcome="/cms" /&gt;
+ &lt;/sec:authorize&gt;
+ </pre>
+
+
+ <h2 id="all-roles"><a href="#all-roles">All-of-roles check</a></h2>
+ <p>
+ Use the <strong><code>allRoles</code></strong> attribute with comma-separated role names to check if the user has all of the specified roles. The content
+ will only be rendered if the user has <em>all</em> of the roles.
+
+ <pre>
+ &lt;sec:authorize allRoles="ADMIN, AUDITOR"&gt;
+     &lt;h:link value="Audit Logs" outcome="/audit" /&gt;
+ &lt;/sec:authorize&gt;
+ </pre>
+
+
+ <h2 id="var"><a href="#var">Exposing authorization result</a></h2>
+ <p>
+ The optional <strong><code>var</code></strong> attribute exposes the boolean authorization result as a view-scoped variable. This is useful when you need to
+ use the authorization result in multiple places without repeating the role check.
+
+ <pre>
+ &lt;sec:authorize role="ADMIN" var="isAdmin" /&gt;
+
+ &lt;h:panelGroup rendered="#{isAdmin}"&gt;
+     &lt;h:link value="Admin Panel" outcome="/admin" /&gt;
+ &lt;/h:panelGroup&gt;
+
+ &lt;h:outputText value="Welcome, Administrator!" rendered="#{isAdmin}" /&gt;
+ </pre>
+ <p>
+ The variable is always set regardless of whether the content inside the tag is rendered or not.
+
+
+ <h2 id="configuration"><a href="#configuration">Configuration</a></h2>
+ <p>
+ This tag requires <code>SecurityContext</code> from <code>jakarta.security.enterprise</code> to be available. If the security context is not available, a warning
+ will be logged and no content will be rendered. Make sure your application has Jakarta Security properly configured.</div>
+                            </dd>
+                        </dl>
+                    </li>
+                </ul>
+            </div>
+            <div class="summary">
+                <table class="overviewSummary" border="0" cellpadding="3" cellspacing="0" summary="Attribute summary table, listing attribute information">
+                    <caption>
+                        <span>Attributes</span><span class="tabEnd">&nbsp;</span>
+                    </caption>
+                    <thead>
+                        <tr>
+                            <th class="colFirst">Name</th><th class="colOne">Required</th><th class="colOne">Type</th><th class="colLast">Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr id="allRoles" class="rowColor">
+                            <td class="colFirst"><a href="#allRoles"><code>allRoles</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
+                                <br>
+                                (<i>must evaluate to </i><code>java.lang.String</code>)
+                    </td><td class="colLast">Allows content to be rendered if the user has all of the comma-separated roles added here. Mutually exclusive with role and anyRole.</td>
+                        </tr>
+                        <tr id="anyRole" class="altColor">
+                            <td class="colFirst"><a href="#anyRole"><code>anyRole</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
+                                <br>
+                                (<i>must evaluate to </i><code>java.lang.String</code>)
+                    </td><td class="colLast">Allows content to be rendered if the user has any of the comma-separated roles added here. Mutually exclusive with role and allRoles.</td>
+                        </tr>
+                        <tr id="role" class="rowColor">
+                            <td class="colFirst"><a href="#role"><code>role</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
+                                <br>
+                                (<i>must evaluate to </i><code>java.lang.String</code>)
+                    </td><td class="colLast">Allows content to be rendered if the user has the role specified here. Mutually exclusive with anyRole and allRoles.</td>
+                        </tr>
+                        <tr id="var" class="altColor">
+                            <td class="colFirst"><a href="#var"><code>var</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
+                                <br>
+                                (<i>must evaluate to </i><code>java.lang.String</code>)
+                    </td><td class="colLast">Name for a boolean EL variable containing the authorization result. Always set regardless of whether content is rendered.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="bottomNav">
+            <a name="navbar_bottom"></a><a href="#skip-navbar_bottom" title="Skip navigation links"></a><a name="navbar_bottom_firstrow"></a>
+            <ul class="navList" title="Navigation">
+                <li>
+                    <a href="../overview-summary.html">Overview</a>
+                </li>
+                <li>
+                    <a href="tld-summary.html">Library</a>
+                </li>
+                <li class="navBarCell1Rev">Tag</li>
+                <li>
+                    <a href="../help-doc.html">Help</a>
+                </li>
+            </ul>
+        </div>
+        <div class="subNav">
+            <ul class="navList">
+                <li>
+                    <a target="_bottom" href="../index.html?sec/authorize.html">
+                                    Frames
+                                </a>
+                </li>
+                <li>
+                    <a target="_bottom" href="authorize.html">
+                                    No Frames
+                                </a>
+                </li>
+            </ul>
+            <ul class="navList" id="alltags_navbar_bottom">
+                <li>
+                    <a href="../alltags-noframe.html">All Tags</a>
+                </li>
+            </ul>
+            <script type="text/javascript">
+                            document.getElementById("alltags_navbar_bottom").style.display = (window == top) ? "block" : "none";
+                        </script><a name="skip-navbar_bottom"></a>
+        </div>
+        <p class="about">
+            Output generated by <a href="http://vdldoc.omnifaces.org" target="_blank">Vdldoc</a> View Declaration Language Documentation Generator.
+        </p>
+    </body>
+</html>

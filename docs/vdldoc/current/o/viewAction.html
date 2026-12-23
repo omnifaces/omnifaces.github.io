@@ -2,7 +2,7 @@
 <html lang="en" xmlns:vdldoc="http://vdldoc.omnifaces.org" xmlns:fo="http://www.w3.org/1999/XSL/Format" xmlns:jakartaee="https://jakarta.ee/xml/ns/jakartaee">
     <head>
         <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
-        <title>viewAction (OmniFaces 5.5.9 VDL Documentation)
+        <title>viewAction (OmniFaces 5.6 VDL Documentation)
             </title>
         <meta name="keywords" content="$title">
         <link rel="stylesheet" type="text/css" title="Style" href="../stylesheet.css">
@@ -109,7 +109,20 @@
  &lt;o:viewAction ... message="Please use a valid link from within the site" /&gt;
  </pre>
  <p>
- Note that the message will only be shown when the redirect has actually taken place. The support was added in OmniFaces 3.2.</div>
+ Note that the message will only be shown when the redirect has actually taken place. The support was added in OmniFaces 3.2.
+
+ <h2>Value expression as action</h2>
+ <p>
+ The <code>action</code> attribute also accepts a property of an object which evaluates to the outcome, such as a resource bundle key or a bean property, in
+ the form of <code>#{base.property}</code> or <code>#{base['key']}</code>.
+
+ <pre>
+ &lt;o:viewAction action="#{outcomes.home}" if="#{bean.property eq null}" /&gt;
+ </pre>
+ <p>
+ An action method always takes precedence. The expression is only evaluated as a value when there is no such method. When the property, bundle key or map key
+ does not exist either, then a <code>MethodNotFoundException</code> is thrown. This is specific to <code>&lt;o:viewAction&gt;</code>. The standard
+ <code>&lt;f:viewAction&gt;</code> and the command components only accept an action method or a literal outcome. The support was added in OmniFaces 5.6.</div>
                             </dd>
                         </dl>
                     </li>

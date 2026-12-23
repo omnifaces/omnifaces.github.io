@@ -1,0 +1,392 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html lang="en" xmlns:vdldoc="http://vdldoc.omnifaces.org" xmlns:fo="http://www.w3.org/1999/XSL/Format" xmlns:jakartaee="https://jakarta.ee/xml/ns/jakartaee">
+    <head>
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+        <title>sec (OmniFaces 5.6 VDL Documentation)
+            </title>
+        <link rel="stylesheet" type="text/css" title="Style" href="../stylesheet.css">
+    </head>
+    <body>
+        <noscript>
+            <div>JavaScript is disabled on your browser.</div>
+        </noscript>
+        <div class="topNav">
+            <a name="navbar_top"></a><a href="#skip-navbar_top" title="Skip navigation links"></a><a name="navbar_top_firstrow"></a>
+            <ul class="navList" title="Navigation">
+                <li>
+                    <a href="../overview-summary.html">Overview</a>
+                </li>
+                <li class="navBarCell1Rev">Library</li>
+                <li>Tag</li>
+                <li>
+                    <a href="../help-doc.html">Help</a>
+                </li>
+            </ul>
+        </div>
+        <div class="subNav">
+            <ul class="navList">
+                <li>
+                    <a target="_top" href="../index.html?sec/tld-summary.html">
+                                    Frames
+                                </a>
+                </li>
+                <li>
+                    <a href="tld-summary.html" target="_top">No Frames</a>
+                </li>
+            </ul>
+            <ul class="navList" id="alltags_navbar_top">
+                <li>
+                    <a href="../alltags-noframe.html">All Tags</a>
+                </li>
+            </ul>
+            <div>
+                <script type="text/javascript">
+                                document.getElementById("alltags_navbar_top").style.display = (window == top) ? "block" : "none";
+                            </script>
+            </div>
+            <a name="skip-navbar_top"></a>
+        </div>
+        <div class="header">
+            <h1 title="Library" class="title">sec</h1>
+        </div>
+        <div class="contentContainer">
+            <div class="description">
+                <ul class="blockList">
+                    <li class="blockList">
+                        <dl>
+                            <dt>XML Declaration Syntax:</dt>
+                            <dd>
+                                <code>
+                                                    &lt;anyxmlelement xmlns:sec="omnifaces.security"/&gt;
+                                                </code>
+                            </dd>
+                        </dl>
+                        <dl>
+                            <dt>Description:</dt>
+                            <dd>
+                                <div class="block">OmniFaces Security tag library for jakarta.security.enterprise.SecurityContext authentication and authorization.</div>
+                            </dd>
+                        </dl>
+                    </li>
+                </ul>
+            </div>
+            <div class="summary">
+                <table class="overviewSummary" border="0" cellpadding="3" cellspacing="0" summary="Library Summary table, listing library information">
+                    <caption>
+                        <span>Tag Library Information</span><span class="tabEnd">&nbsp;</span>
+                    </caption>
+                    <thead>
+                        <tr>
+                            <th class="colFirst" scope="col">Info</th><th class="colLast" scope="col">Value</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="rowColor">
+                            <td class="colFirst">ID (tag prefix)</td><td class="colLast"><code>sec</code></td>
+                        </tr>
+                        <tr class="altColor">
+                            <td class="colFirst">URI</td><td class="colLast"><code>omnifaces.security</code></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="summary">
+                <table class="overviewSummary" border="0" cellpadding="3" cellspacing="0" summary="Tag Summary table, listing tag information">
+                    <caption>
+                        <span>Tag Summary</span><span class="tabEnd">&nbsp;</span>
+                    </caption>
+                    <thead>
+                        <tr>
+                            <th class="colOne" scope="col">Tag</th><th class="colLast" scope="col">Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="rowColor">
+                            <td class="colOne"><b><a href="authorize.html">authorize</a></b></td><td class="colLast"><p>
+ The <code>&lt;sec:authorize&gt;</code> tag conditionally renders its content based on role-based access control using <code>SecurityContext</code>. It provides
+ three mutually exclusive ways to check user roles: single role check, any-of-roles check, or all-of-roles check.
+
+
+ <h2 id="usage"><a href="#usage">Usage</a></h2>
+ <p>
+ To use the security taglib, declare the <code>omnifaces.security</code> namespace in your Facelets view:
+
+ <pre>
+ &lt;html xmlns:sec="omnifaces.security"&gt;
+ </pre>
+ <p>
+ The <code>&lt;sec:authorize&gt;</code> tag requires exactly one of the following attributes: <strong><code>role</code></strong>,
+ <strong><code>anyRole</code></strong>, or <strong><code>allRoles</code></strong>.
+
+
+ <h2 id="single-role"><a href="#single-role">Single role check</a></h2>
+ <p>
+ Use the <strong><code>role</code></strong> attribute to check if the user has a specific role. The content will only be rendered if the user has the
+ specified role.
+
+ <pre>
+ &lt;sec:authorize role="ADMIN"&gt;
+     &lt;h:link value="Admin Panel" outcome="/admin" /&gt;
+ &lt;/sec:authorize&gt;
+ </pre>
+
+
+ <h2 id="any-role"><a href="#any-role">Any-of-roles check</a></h2>
+ <p>
+ Use the <strong><code>anyRole</code></strong> attribute with comma-separated role names to check if the user has at least one of the specified roles. The
+ content will be rendered if the user has <em>any</em> of the roles.
+
+ <pre>
+ &lt;sec:authorize anyRole="ADMIN, MODERATOR, EDITOR"&gt;
+     &lt;h:link value="Content Management" outcome="/cms" /&gt;
+ &lt;/sec:authorize&gt;
+ </pre>
+
+
+ <h2 id="all-roles"><a href="#all-roles">All-of-roles check</a></h2>
+ <p>
+ Use the <strong><code>allRoles</code></strong> attribute with comma-separated role names to check if the user has all of the specified roles. The content
+ will only be rendered if the user has <em>all</em> of the roles.
+
+ <pre>
+ &lt;sec:authorize allRoles="ADMIN, AUDITOR"&gt;
+     &lt;h:link value="Audit Logs" outcome="/audit" /&gt;
+ &lt;/sec:authorize&gt;
+ </pre>
+
+
+ <h2 id="var"><a href="#var">Exposing authorization result</a></h2>
+ <p>
+ The optional <strong><code>var</code></strong> attribute exposes the boolean authorization result as a view-scoped variable. This is useful when you need to
+ use the authorization result in multiple places without repeating the role check.
+
+ <pre>
+ &lt;sec:authorize role="ADMIN" var="isAdmin" /&gt;
+
+ &lt;h:panelGroup rendered="#{isAdmin}"&gt;
+     &lt;h:link value="Admin Panel" outcome="/admin" /&gt;
+ &lt;/h:panelGroup&gt;
+
+ &lt;h:outputText value="Welcome, Administrator!" rendered="#{isAdmin}" /&gt;
+ </pre>
+ <p>
+ The variable is always set regardless of whether the content inside the tag is rendered or not.
+
+
+ <h2 id="configuration"><a href="#configuration">Configuration</a></h2>
+ <p>
+ This tag requires <code>SecurityContext</code> from <code>jakarta.security.enterprise</code> to be available. If the security context is not available, a warning
+ will be logged and no content will be rendered. Make sure your application has Jakarta Security properly configured.</td>
+                        </tr>
+                        <tr class="altColor">
+                            <td class="colOne"><b><a href="isAnonymous.html">isAnonymous</a></b></td><td class="colLast"><p>
+ The <code>&lt;sec:isAnonymous&gt;</code> tag conditionally renders its content only when the user is anonymous (not authenticated). This is useful for
+ displaying login forms, welcome messages for guests, or other content that should only be visible to non-authenticated users.
+
+
+ <h2 id="usage"><a href="#usage">Usage</a></h2>
+ <p>
+ To use the security taglib, declare the <code>omnifaces.security</code> namespace in your Facelets view:
+
+ <pre>
+ &lt;html xmlns:sec="omnifaces.security"&gt;
+ </pre>
+ <p>
+ The <code>&lt;sec:isAnonymous&gt;</code> tag has no attributes. Simply wrap the content you want to show only to anonymous users.
+
+
+ <h2 id="example-login"><a href="#example-login">Example: Login form for anonymous users</a></h2>
+ <p>
+ Display a login link only when the user is not authenticated:
+
+ <pre>
+ &lt;sec:isAnonymous&gt;
+     &lt;h:link value="Login" outcome="/login" /&gt;
+ &lt;/sec:isAnonymous&gt;
+ </pre>
+
+
+ <h2 id="example-welcome"><a href="#example-welcome">Example: Welcome message for guests</a></h2>
+ <p>
+ Show a different welcome message for anonymous users:
+
+ <pre>
+ &lt;sec:isAnonymous&gt;
+     &lt;h:outputText value="Welcome, Guest! Please login to access all features." /&gt;
+ &lt;/sec:isAnonymous&gt;
+ </pre>
+
+
+ <h2 id="example-combined"><a href="#example-combined">Example: Combined with isAuthenticated</a></h2>
+ <p>
+ Use together with <code>&lt;sec:isAuthenticated&gt;</code> to show different content based on authentication status:
+
+ <pre>
+ &lt;sec:isAnonymous&gt;
+     &lt;h:form&gt;
+         &lt;h:outputLabel for="username" value="Username:" /&gt;
+         &lt;h:inputText id="username" value="#{loginBean.username}" /&gt;
+         &lt;h:commandButton value="Login" action="#{loginBean.login}" /&gt;
+     &lt;/h:form&gt;
+ &lt;/sec:isAnonymous&gt;
+
+ &lt;sec:isAuthenticated&gt;
+     &lt;h:outputText value="Welcome back, #{request.remoteUser}!" /&gt;
+ &lt;/sec:isAuthenticated&gt;
+ </pre>
+
+
+ <h2 id="implementation"><a href="#implementation">Implementation details</a></h2>
+ <p>
+ This tag checks if <code>SecurityContext#getCallerPrincipal()</code> returns <code>null</code>. If the principal is <code>null</code>, the user is considered
+ anonymous and the content will be rendered.
+
+
+ <h2 id="configuration"><a href="#configuration">Configuration</a></h2>
+ <p>
+ This tag requires <code>SecurityContext</code> from <code>jakarta.security.enterprise</code> to be available. If the security context is not available, a warning
+ will be logged and no content will be rendered. Make sure your application has Jakarta Security properly configured.</td>
+                        </tr>
+                        <tr class="rowColor">
+                            <td class="colOne"><b><a href="isAuthenticated.html">isAuthenticated</a></b></td><td class="colLast"><p>
+ The <code>&lt;sec:isAuthenticated&gt;</code> tag conditionally renders its content only when the user is authenticated (logged in). This is useful for
+ displaying user-specific content, logout buttons, or other features that should only be available to authenticated users.
+
+
+ <h2 id="usage"><a href="#usage">Usage</a></h2>
+ <p>
+ To use the security taglib, declare the <code>omnifaces.security</code> namespace in your Facelets view:
+
+ <pre>
+ &lt;html xmlns:sec="omnifaces.security"&gt;
+ </pre>
+ <p>
+ The <code>&lt;sec:isAuthenticated&gt;</code> tag has no attributes. Simply wrap the content you want to show only to authenticated users.
+
+
+ <h2 id="example-welcome"><a href="#example-welcome">Example: Welcome message for authenticated users</a></h2>
+ <p>
+ Display a personalized welcome message only when the user is authenticated:
+
+ <pre>
+ &lt;sec:isAuthenticated&gt;
+     &lt;h:outputText value="Welcome back, #{request.remoteUser}!" /&gt;
+ &lt;/sec:isAuthenticated&gt;
+ </pre>
+
+
+ <h2 id="example-logout"><a href="#example-logout">Example: Logout button for authenticated users</a></h2>
+ <p>
+ Show a logout button only when the user is authenticated:
+
+ <pre>
+ &lt;sec:isAuthenticated&gt;
+     &lt;h:form&gt;
+         &lt;h:commandButton value="Logout" action="#{loginBean.logout}" /&gt;
+     &lt;/h:form&gt;
+ &lt;/sec:isAuthenticated&gt;
+ </pre>
+
+
+ <h2 id="example-navigation"><a href="#example-navigation">Example: User-specific navigation</a></h2>
+ <p>
+ Display navigation links that are only available to authenticated users:
+
+ <pre>
+ &lt;sec:isAuthenticated&gt;
+     &lt;ul&gt;
+         &lt;li&gt;&lt;h:link value="My Profile" outcome="/profile" /&gt;&lt;/li&gt;
+         &lt;li&gt;&lt;h:link value="Settings" outcome="/settings" /&gt;&lt;/li&gt;
+         &lt;li&gt;&lt;h:link value="My Orders" outcome="/orders" /&gt;&lt;/li&gt;
+     &lt;/ul&gt;
+ &lt;/sec:isAuthenticated&gt;
+ </pre>
+
+
+ <h2 id="example-combined"><a href="#example-combined">Example: Combined with isAnonymous</a></h2>
+ <p>
+ Use together with <code>&lt;sec:isAnonymous&gt;</code> to show different navigation based on authentication status:
+
+ <pre>
+ &lt;sec:isAnonymous&gt;
+     &lt;h:link value="Login" outcome="/login" /&gt;
+     &lt;h:link value="Register" outcome="/register" /&gt;
+ &lt;/sec:isAnonymous&gt;
+
+ &lt;sec:isAuthenticated&gt;
+     &lt;h:link value="Profile" outcome="/profile" /&gt;
+     &lt;h:form&gt;
+         &lt;h:commandLink value="Logout" action="#{loginBean.logout}" /&gt;
+     &lt;/h:form&gt;
+ &lt;/sec:isAuthenticated&gt;
+ </pre>
+
+
+ <h2 id="example-authorization"><a href="#example-authorization">Example: Combined with authorize</a></h2>
+ <p>
+ Use together with <code>&lt;sec:authorize&gt;</code> to combine authentication and role-based authorization:
+
+ <pre>
+ &lt;sec:isAuthenticated&gt;
+     &lt;h:link value="Dashboard" outcome="/dashboard" /&gt;
+
+     &lt;sec:authorize role="ADMIN"&gt;
+         &lt;h:link value="Admin Panel" outcome="/admin" /&gt;
+     &lt;/sec:authorize&gt;
+ &lt;/sec:isAuthenticated&gt;
+ </pre>
+
+
+ <h2 id="implementation"><a href="#implementation">Implementation details</a></h2>
+ <p>
+ This tag checks if <code>SecurityContext#getCallerPrincipal()</code> returns a non-<code>null</code> value. If the principal is not <code>null</code>, the user is
+ considered authenticated and the content will be rendered.
+
+
+ <h2 id="configuration"><a href="#configuration">Configuration</a></h2>
+ <p>
+ This tag requires <code>SecurityContext</code> from <code>jakarta.security.enterprise</code> to be available. If the security context is not available, a warning
+ will be logged and no content will be rendered. Make sure your application has Jakarta Security properly configured.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="bottomNav">
+            <a name="navbar_bottom"></a><a href="#skip-navbar_bottom" title="Skip navigation links"></a><a name="navbar_bottom_firstrow"></a>
+            <ul class="navList" title="Navigation">
+                <li>
+                    <a href="../overview-summary.html">Overview</a>
+                </li>
+                <li class="navBarCell1Rev">Library</li>
+                <li>Tag</li>
+                <li>
+                    <a href="../help-doc.html">Help</a>
+                </li>
+            </ul>
+        </div>
+        <div class="subNav">
+            <ul class="navList">
+                <li>
+                    <a target="_top" href="../index.html?sec/tld-summary.html">
+                                    Frames
+                                </a>
+                </li>
+                <li>
+                    <a href="tld-summary.html" target="_top">No Frames</a>
+                </li>
+            </ul>
+            <ul class="navList" id="alltags_navbar_bottom">
+                <li>
+                    <a href="../alltags-noframe.html">All Tags</a>
+                </li>
+            </ul>
+            <script type="text/javascript">
+                            document.getElementById("alltags_navbar_bottom").style.display = (window == top) ? "block" : "none";
+                        </script><a name="skip-navbar_bottom"></a>
+        </div>
+        <p class="about">
+            Output generated by <a href="http://vdldoc.omnifaces.org" target="_blank">Vdldoc</a> View Declaration Language Documentation Generator.
+        </p>
+    </body>
+</html>

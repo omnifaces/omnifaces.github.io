@@ -1,0 +1,291 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html lang="en" xmlns:vdldoc="http://vdldoc.omnifaces.org" xmlns:fo="http://www.w3.org/1999/XSL/Format" xmlns:jakartaee="https://jakarta.ee/xml/ns/jakartaee">
+    <head>
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+        <title>viewParam (OmniFaces 5.6 VDL Documentation)
+            </title>
+        <meta name="keywords" content="$title">
+        <link rel="stylesheet" type="text/css" title="Style" href="../stylesheet.css">
+    </head>
+    <body>
+        <noscript>
+            <div>JavaScript is disabled on your browser.</div>
+        </noscript>
+        <div class="topNav">
+            <a name="navbar_top"></a><a href="#skip-navbar_top" title="Skip navigation links"></a><a name="navbar_top_firstrow"></a>
+            <ul class="navList" title="Navigation">
+                <li>
+                    <a href="../overview-summary.html">Overview</a>
+                </li>
+                <li>
+                    <a href="tld-summary.html">Library</a>
+                </li>
+                <li class="navBarCell1Rev">Tag</li>
+                <li>
+                    <a href="../help-doc.html">Help</a>
+                </li>
+            </ul>
+        </div>
+        <div class="subNav">
+            <ul class="navList">
+                <li>
+                    <a target="_top" href="../index.html?o/viewParam.html">
+                                    Frames
+                                </a>
+                </li>
+                <li>
+                    <a target="_top" href="viewParam.html">
+                                    No Frames
+                                </a>
+                </li>
+            </ul>
+            <ul class="navList" id="alltags_navbar_top">
+                <li>
+                    <a href="../alltags-noframe.html">All Tags</a>
+                </li>
+            </ul>
+            <div>
+                <script type="text/javascript">
+                                document.getElementById("alltags_navbar_top").style.display = (window == top) ? "block" : "none";
+                            </script>
+            </div>
+            <a name="skip-navbar_top"></a>
+        </div>
+        <div class="header">
+            <h1 title="Library" class="title">o</h1>
+            <h2 class="title">
+                            Tag
+                            viewParam</h2>
+        </div>
+        <div class="contentContainer">
+            <div class="description">
+                <ul class="blockList">
+                    <li class="blockList">
+                        <dl>
+                            <dt>Description:</dt>
+                            <dd>
+                                <div class="block"><p>
+ The <code>&lt;o:viewParam&gt;</code> is a component that extends the standard <code>&lt;f:viewParam&gt;</code> and provides a stateless mode of operation and
+ fixes the issue wherein null model values are converted to empty string parameters in query string (e.g. when <code>includeViewParams=true</code>) and the
+ (bean) validation never being triggered when the parameter is completely absent in query string, causing e.g. <code>@NotNull</code> to fail.
+
+ <h2>Stateless mode to avoid unnecessary conversion, validation and model updating on postbacks</h2>
+ <p>
+ The standard <code>UIViewParameter</code> implementation calls the model setter again after postback. This is not always desired when being bound to a view scoped
+ bean and can lead to performance problems when combined with an expensive converter. To solve this, this component by default stores the submitted value as a
+ component property instead of in the model (and thus in the view state in case the binding is to a view scoped bean).
+ <p>
+ The standard <code>UIViewParameter</code> implementation calls the converter and validators again on postbacks. This is not always desired when you have e.g. a
+ <code>required="true"</code>, but the parameter is not retained on form submit. You would need to retain it on every single command link/button by
+ <code>&lt;f:param&gt;</code>. To solve this, this component doesn't call the converter and validators again on postbacks.
+
+ <h2>Using name as default for label</h2>
+ <p>
+ The <code>&lt;o:viewParam&gt;</code> also provides a default for the <code>label</code> atrribute. When the <code>label</code> attribute is omitted, the
+ <code>name</code> attribute will be used as label.
+
+ <h2>Avoid unnecessary empty parameter in query string</h2>
+ <p>
+ The standard <code>UIViewParameter</code> implementation calls the converter regardless of whether the evaluated model value is <code>null</code> or not. As
+ converters by specification return an empty string in case of <code>null</code> value, this is being added to the query string as an empty parameter when
+ e.g. <code>includeViewParams=true</code> is used. This is not desired. The workaround was added in OmniFaces 1.8.
+
+ <h2>Support bean validation and triggering validate events on null value</h2>
+ <p>
+ The standard <code>UIViewParameter</code> implementation uses in JSF 2.0-2.2 an internal "is required" check when the submitted value is <code>null</code>, hereby
+ completely bypassing the standard <code>UIInput</code> validation, including any bean validation annotations and even the <code>PreValidateEvent</code> and
+ <code>PostValidateEvent</code> events. This is not desired. The workaround was added in OmniFaces 2.0. In JSF 2.3, this has been fixed and has only effect when
+ <code>jakarta.faces.INTERPRET_EMPTY_STRING_SUBMITTED_VALUES_AS_NULL</code> context param is set to <code>true</code>.
+
+ <h2>Default value when no parameter is set</h2>
+ <p>
+ The <code>&lt;o:viewParam&gt;</code> also supports providing a default value via the <code>default</code> attribute. When the parameter is not available,
+ then the value specified in <code>default</code> attribute will be set in the model instead. The support was added in OmniFaces 2.2.
+
+ <h2>Order relative to view actions and preRenderView</h2>
+ <p>
+ On a GET request, the view parameters are set in the model during the <code>UPDATE_MODEL_VALUES</code> phase. A <code>&lt;f:viewAction&gt;</code> or
+ <code>&lt;o:viewAction&gt;</code> is by default invoked after that, during the <code>INVOKE_APPLICATION</code> phase. A
+ <code>&lt;f:event type="preRenderView"&gt;</code> listener is invoked after that, at the start of the <code>RENDER_RESPONSE</code> phase. So both can use the
+ converted and validated view parameter values. On a postback, the <code>&lt;o:viewParam&gt;</code> does not set the model again and the view action is by
+ default skipped, while the <code>preRenderView</code> listener is still invoked.
+
+ <h2>Usage</h2>
+ <p>
+ You can use it the same way as <code>&lt;f:viewParam&gt;</code>, you only need to change <code>f:</code> to <code>o:</code>.
+
+ <pre>
+ &lt;o:viewParam name="foo" value="#{bean.foo}" /&gt;
+ </pre></div>
+                            </dd>
+                        </dl>
+                    </li>
+                </ul>
+            </div>
+            <div class="summary">
+                <table class="overviewSummary" border="0" cellpadding="3" cellspacing="0" summary="Component summary table, listing component information">
+                    <caption>
+                        <span>Component Information</span><span class="tabEnd">&nbsp;</span>
+                    </caption>
+                    <thead>
+                        <tr>
+                            <th class="colFirst" scope="col">Info</th><th class="colLast" scope="col">Value</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="rowColor">
+                            <td class="colFirst">Component Type</td><td class="colLast"><code>org.omnifaces.component.input.ViewParam</code></td>
+                        </tr>
+                        <tr class="altColor">
+                            <td class="colFirst">Handler Class</td><td class="colLast"><i>None</i></td>
+                        </tr>
+                        <tr class="rowColor">
+                            <td class="colFirst">Renderer Type</td><td class="colLast"><i>None</i></td>
+                        </tr>
+                        <tr class="altColor">
+                            <td class="colFirst">Description</td><td class="colLast"><i>None</i></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="summary">
+                <table class="overviewSummary" border="0" cellpadding="3" cellspacing="0" summary="Attribute summary table, listing attribute information">
+                    <caption>
+                        <span>Attributes</span><span class="tabEnd">&nbsp;</span>
+                    </caption>
+                    <thead>
+                        <tr>
+                            <th class="colFirst">Name</th><th class="colOne">Required</th><th class="colOne">Type</th><th class="colLast">Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr id="binding" class="rowColor">
+                            <td class="colFirst"><a href="#binding"><code>binding</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
+                                <br>
+                                (<i>must evaluate to </i><code>jakarta.faces.component.UIComponent</code>)
+                    </td><td class="colLast">The ValueExpression linking this component to a property in a backing bean.</td>
+                        </tr>
+                        <tr id="converter" class="altColor">
+                            <td class="colFirst"><a href="#converter"><code>converter</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
+                                <br>
+                                (<i>must evaluate to </i><code>jakarta.faces.convert.Converter</code>)
+                    </td><td class="colLast"><i>No Description</i></td>
+                        </tr>
+                        <tr id="converterMessage" class="rowColor">
+                            <td class="colFirst"><a href="#converterMessage"><code>converterMessage</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
+                                <br>
+                                (<i>must evaluate to </i><code>java.lang.String</code>)
+                    </td><td class="colLast"><i>No Description</i></td>
+                        </tr>
+                        <tr id="default" class="altColor">
+                            <td class="colFirst"><a href="#default"><code>default</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
+                                <br>
+                                (<i>must evaluate to </i><code>java.lang.String</code>)
+                    </td><td class="colLast">The default value in case the actual request parameter is <code>null</code> or empty.</td>
+                        </tr>
+                        <tr id="id" class="rowColor">
+                            <td class="colFirst"><a href="#id"><code>id</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
+                                <br>
+                                (<i>must evaluate to </i><code>java.lang.String</code>)
+                    </td><td class="colLast">The component identifier for this component. This value must be unique within the closest parent component that is a naming container.</td>
+                        </tr>
+                        <tr id="immediate" class="altColor">
+                            <td class="colFirst"><a href="#immediate"><code>immediate</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
+                                <br>
+                                (<i>must evaluate to </i><code>boolean</code>)
+                    </td><td class="colLast"><i>No Description</i></td>
+                        </tr>
+                        <tr id="name" class="rowColor">
+                            <td class="colFirst"><a href="#name"><code>name</code></a></td><td class="colOne"><code>true</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
+                                <br>
+                                (<i>must evaluate to </i><code>java.lang.String</code>)
+                    </td><td class="colLast">The name of the request parameter from which the value for this component is retrieved on an initial request or to override the stored value on a postback.</td>
+                        </tr>
+                        <tr id="rendered" class="altColor">
+                            <td class="colFirst"><a href="#rendered"><code>rendered</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
+                                <br>
+                                (<i>must evaluate to </i><code>boolean</code>)
+                    </td><td class="colLast">Flag indicating whether or not this component should be rendered (during Render Response Phase), or processed on any subsequent form submit. The default value for this property is true.</td>
+                        </tr>
+                        <tr id="required" class="rowColor">
+                            <td class="colFirst"><a href="#required"><code>required</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
+                                <br>
+                                (<i>must evaluate to </i><code>boolean</code>)
+                    </td><td class="colLast"><i>No Description</i></td>
+                        </tr>
+                        <tr id="requiredMessage" class="altColor">
+                            <td class="colFirst"><a href="#requiredMessage"><code>requiredMessage</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
+                                <br>
+                                (<i>must evaluate to </i><code>java.lang.String</code>)
+                    </td><td class="colLast"><i>No Description</i></td>
+                        </tr>
+                        <tr id="validator" class="rowColor">
+                            <td class="colFirst"><a href="#validator"><code>validator</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.MethodExpression</code>
+                                <br>
+                                (<i>signature must match </i><code>void validate(jakarta.faces.context.FacesContext, jakarta.faces.component.UIComponent, java.lang.Object)</code>)
+                    </td><td class="colLast">MethodExpression representing a validator method that will be called during Process Validations to perform correctness checks on the value of this component. The expression must evaluate to a public method that takes FacesContext, UIComponent, and Object parameters, with a return type of void.</td>
+                        </tr>
+                        <tr id="validatorMessage" class="altColor">
+                            <td class="colFirst"><a href="#validatorMessage"><code>validatorMessage</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
+                                <br>
+                                (<i>must evaluate to </i><code>java.lang.String</code>)
+                    </td><td class="colLast"><i>No Description</i></td>
+                        </tr>
+                        <tr id="value" class="rowColor">
+                            <td class="colFirst"><a href="#value"><code>value</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
+                                <br>
+                                (<i>must evaluate to </i><code>java.lang.Object</code>)
+                    </td><td class="colLast"><i>No Description</i></td>
+                        </tr>
+                        <tr id="valueChangeListener" class="altColor">
+                            <td class="colFirst"><a href="#valueChangeListener"><code>valueChangeListener</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.MethodExpression</code>
+                                <br>
+                                (<i>signature must match </i><code>void valueChange(jakarta.faces.event.ValueChangeEvent)</code>)
+                    </td><td class="colLast">MethodExpression representing a value change listener method that will be notified when a new value has been set for this input component. The expression must evaluate to a public method that takes a ValueChangeEvent parameter, with a return type of void, or to a public method that takes no arguments with a return type of void.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="bottomNav">
+            <a name="navbar_bottom"></a><a href="#skip-navbar_bottom" title="Skip navigation links"></a><a name="navbar_bottom_firstrow"></a>
+            <ul class="navList" title="Navigation">
+                <li>
+                    <a href="../overview-summary.html">Overview</a>
+                </li>
+                <li>
+                    <a href="tld-summary.html">Library</a>
+                </li>
+                <li class="navBarCell1Rev">Tag</li>
+                <li>
+                    <a href="../help-doc.html">Help</a>
+                </li>
+            </ul>
+        </div>
+        <div class="subNav">
+            <ul class="navList">
+                <li>
+                    <a target="_bottom" href="../index.html?o/viewParam.html">
+                                    Frames
+                                </a>
+                </li>
+                <li>
+                    <a target="_bottom" href="viewParam.html">
+                                    No Frames
+                                </a>
+                </li>
+            </ul>
+            <ul class="navList" id="alltags_navbar_bottom">
+                <li>
+                    <a href="../alltags-noframe.html">All Tags</a>
+                </li>
+            </ul>
+            <script type="text/javascript">
+                            document.getElementById("alltags_navbar_bottom").style.display = (window == top) ? "block" : "none";
+                        </script><a name="skip-navbar_bottom"></a>
+        </div>
+        <p class="about">
+            Output generated by <a href="http://vdldoc.omnifaces.org" target="_blank">Vdldoc</a> View Declaration Language Documentation Generator.
+        </p>
+    </body>
+</html>
