@@ -2,7 +2,7 @@
 <html lang="en" xmlns:vdldoc="http://vdldoc.omnifaces.org" xmlns:fo="http://www.w3.org/1999/XSL/Format" xmlns:jakartaee="https://jakarta.ee/xml/ns/jakartaee">
     <head>
         <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
-        <title>o (OmniFaces 5.6 VDL Documentation)
+        <title>o (OmniFaces 5.6.1 VDL Documentation)
             </title>
         <link rel="stylesheet" type="text/css" title="Style" href="../stylesheet.css">
     </head>
@@ -619,14 +619,14 @@
  When rendered as data URI, the content type will be guessed based on content header. So far, WEBP, JPEG, PNG, GIF, ICO, SVG, BMP and TIFF are recognized. If
  the content header is unrecognized, or when the image is rendered as regular image source, then the content type will default to <code>"image"</code> without
  any subtype. This should work for most images in most browsers. This may however fail on newer images or in older browsers. In that case, you can explicitly
- specify the image type via the <code>type</code> attribute which must represent a valid file extension. E.g.
+ specify the image type via the <code>type</code> attribute which must represent a valid image file extension. E.g.
 
  <pre>
  &lt;o:graphicImage value="#{images.get(image.id)}" type="svg" /&gt;
  </pre>
  <p>
  The content type will be resolved via <code>Faces#getMimeType(String)</code>. You can add unrecognized ones as <code>&lt;mime-mapping&gt;</code> in
- <code>web.xml</code>. E.g.
+ <code>web.xml</code>. The content type must start with <code>image/</code>. E.g.
 
  <pre>
  &lt;mime-mapping&gt;
@@ -805,7 +805,7 @@
  </pre>
  <p>
  Note that the theme of a component library can override it while the input has focus. If the highlight must stay visible during focus, then use a more
- specific selector, for example with the ID of the form.
+ specific selector, for example with the ID of the form/content wrapper.
 
  <pre>
  #form .changed:not(label) {
